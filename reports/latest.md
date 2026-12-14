@@ -1,31 +1,31 @@
 # Pasaulio akcijų rinkų suvestinė, 2026-12-14 (pirmadienis)
 
-*Sugeneruota 2026-12-14 17:25 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
+*Sugeneruota 2026-12-14 17:26 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
 
 ## Trumpai
 
-- Daugiausia pakilo: Nasdaq Composite +1,10 %, S&P 500 +0,69 %, DAX (Vokietija) +0,57 %
+- Daugiausia pakilo: Nasdaq Composite +0,99 %, DAX (Vokietija) +0,61 %, S&P 500 +0,61 %
 - Daugiausia nukrito: S&P/ASX 200 (Australija) −0,10 %
 
 ## JAV
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| S&P 500 | 7 114,73 | 12-14 | +0,69 % | −1,49 % |
-| S&P 500 Equal Weight | 8 601,23 | 12-14 | +0,43 % | −2,29 % |
-| Dow Jones | 49 106,63 | 12-14 | +0,23 % | −2,61 % |
-| Nasdaq Composite | 23 846,62 | 12-14 | +1,10 % | +0,09 % |
-| Russell 2000 | 2 659,61 | 12-14 | +0,51 % | −2,41 % |
-| VIX (nepastovumo indeksas) | 22,51 | 12-14 | −3,18 % | −3,22 % |
+| S&P 500 | 7 109,08 | 12-14 | +0,61 % | −1,57 % |
+| S&P 500 Equal Weight | 8 602,79 | 12-14 | +0,45 % | −2,27 % |
+| Dow Jones | 49 066,62 | 12-14 | +0,15 % | −2,69 % |
+| Nasdaq Composite | 23 820,63 | 12-14 | +0,99 % | −0,02 % |
+| Russell 2000 | 2 659,70 | 12-14 | +0,51 % | −2,41 % |
+| VIX (nepastovumo indeksas) | 22,50 | 12-14 | −3,23 % | −3,27 % |
 
 ## Europa
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| STOXX Europe 600 | 644,51 | 12-14 | +0,13 % | −1,60 % |
-| DAX (Vokietija) | 25 459,11 | 12-14 | +0,57 % | −1,32 % |
-| CAC 40 (Prancūzija) | 8 243,68 | 12-14 | +0,16 % | −1,23 % |
-| FTSE 100 (JK) | 10 793,60 | 12-14 | +0,03 % | −1,67 % |
+| STOXX Europe 600 | 644,78 | 12-14 | +0,17 % | −1,56 % |
+| DAX (Vokietija) | 25 470,70 | 12-14 | +0,61 % | −1,27 % |
+| CAC 40 (Prancūzija) | 8 248,22 | 12-14 | +0,22 % | −1,18 % |
+| FTSE 100 (JK) | 10 799,20 | 12-14 | +0,08 % | −1,62 % |
 
 ## Azija ir Ramusis vandenynas
 
@@ -42,12 +42,12 @@
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
 | JAV 10 m. obligacijų pajamingumas, % | 4,90 | 12-14 | +0,02 p. p. | −0,11 p. p. |
-| EUR/USD | 1,0750 | 12-14 | −0,11 % | −0,66 % |
-| USD/JPY | 161,87 | 12-14 | +0,19 % | +0,70 % |
-| Brent nafta, USD | 85,33 | 12-14 | +0,66 % | −5,07 % |
-| WTI nafta, USD | 77,92 | 12-14 | +0,93 % | −4,50 % |
-| Auksas, USD | 3 696,50 | 12-14 | −1,26 % | −2,33 % |
-| Bitcoin, USD | 47 119,96 | 12-14 | −0,98 % | −6,55 % |
+| EUR/USD | 1,0748 | 12-14 | −0,13 % | −0,68 % |
+| USD/JPY | 161,86 | 12-14 | +0,19 % | +0,70 % |
+| Brent nafta, USD | 85,39 | 12-14 | +0,73 % | −5,01 % |
+| WTI nafta, USD | 77,98 | 12-14 | +1,01 % | −4,42 % |
+| Auksas, USD | 3 700,60 | 12-14 | −1,15 % | −2,22 % |
+| Bitcoin, USD | 47 034,40 | 12-14 | −1,16 % | −6,72 % |
 
 *⚠ – kaina ne iš naujausios dienos (rinka buvo uždaryta arba Yahoo dar neturi duomenų). Jos pokytis yra tos senesnės dienos ir į „Trumpai“ neįtraukiamas.*
 
