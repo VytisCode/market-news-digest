@@ -1,52 +1,54 @@
 # Pasaulio akcijų rinkų suvestinė, 2026-12-14 (pirmadienis)
 
-*Sugeneruota 2026-12-14 17:16 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
+*Sugeneruota 2026-12-14 17:18 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
 
 ## Trumpai
 
-- Daugiausia pakilo: Nasdaq Composite +1,04 %, S&P 500 +0,65 %, Russell 2000 +0,58 %
-- Daugiausia nukrito: Kospi (P. Korėja) −5,36 %, Nikkei 225 (Japonija) −3,76 %, S&P/ASX 200 (Australija) −0,10 %
+- Daugiausia pakilo: Nasdaq Composite +1,04 %, S&P 500 +0,66 %, Russell 2000 +0,65 %
+- Daugiausia nukrito: S&P/ASX 200 (Australija) −0,10 %
 
 ## JAV
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| S&P 500 | 7 112,13 | 12-14 | +0,65 % | −1,53 % |
-| Dow Jones | 49 106,77 | 12-14 | +0,23 % | −2,61 % |
-| Nasdaq Composite | 23 834,19 | 12-14 | +1,04 % | +0,03 % |
-| Russell 2000 | 2 661,42 | 12-14 | +0,58 % | −2,34 % |
-| VIX (nepastovumo indeksas) | 22,79 | 12-14 | −1,98 % | −2,02 % |
+| S&P 500 | 7 112,73 | 12-14 | +0,66 % | −1,52 % |
+| Dow Jones | 49 125,55 | 12-14 | +0,27 % | −2,57 % |
+| Nasdaq Composite | 23 833,71 | 12-14 | +1,04 % | +0,03 % |
+| Russell 2000 | 2 663,25 | 12-14 | +0,65 % | −2,28 % |
+| VIX (nepastovumo indeksas) | 22,62 | 12-14 | −2,71 % | −2,75 % |
 
 ## Europa
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| STOXX Europe 600 | 643,77 | 12-14 | +0,02 % | −1,71 % |
-| DAX (Vokietija) | 25 401,58 | 12-14 | +0,34 % | −1,54 % |
-| CAC 40 (Prancūzija) | 8 235,46 | 12-14 | +0,06 % | −1,33 % |
-| FTSE 100 (JK) | 10 783,97 | 12-14 | −0,06 % | −1,76 % |
+| STOXX Europe 600 | 644,16 | 12-14 | +0,08 % | −1,65 % |
+| DAX (Vokietija) | 25 435,61 | 12-14 | +0,47 % | −1,41 % |
+| CAC 40 (Prancūzija) | 8 239,30 | 12-14 | +0,11 % | −1,29 % |
+| FTSE 100 (JK) | 10 791,33 | 12-14 | +0,00 % | −1,69 % |
 
 ## Azija ir Ramusis vandenynas
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| Nikkei 225 (Japonija) | 57 564,61 | 12-11 | −3,76 % | −3,97 % |
+| Nikkei 225 (Japonija) | 57 564,61 | 12-11 ⚠ | −3,76 % | −3,97 % |
 | Hang Seng (Honkongas) | 22 332,37 | 12-14 | +0,47 % | −0,09 % |
 | Shanghai Composite (Kinija) | 3 632,58 | 12-14 | +0,10 % | +0,89 % |
-| Kospi (P. Korėja) | 5 064,32 | 12-11 | −5,36 % | −3,38 % |
+| Kospi (P. Korėja) | 5 064,32 | 12-11 ⚠ | −5,36 % | −3,38 % |
 | S&P/ASX 200 (Australija) | 8 865,70 | 12-14 | −0,10 % | −3,02 % |
 
 ## Obligacijos, valiutos ir žaliavos
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| JAV 10 m. obligacijų pajamingumas, % | 4,89 | 12-14 | +0,08 % | −2,34 % |
-| EUR/USD | 1,0752 | 12-14 | −0,10 % | −0,65 % |
-| USD/JPY | 161,84 | 12-14 | +0,17 % | +0,68 % |
-| Brent nafta, USD | 85,54 | 12-14 | +0,91 % | −4,84 % |
+| JAV 10 m. obligacijų pajamingumas, % | 4,90 | 12-14 | +0,01 p. p. | −0,11 p. p. |
+| EUR/USD | 1,0750 | 12-14 | −0,11 % | −0,66 % |
+| USD/JPY | 161,83 | 12-14 | +0,17 % | +0,68 % |
+| Brent nafta, USD | 85,59 | 12-14 | +0,97 % | −4,78 % |
 | WTI nafta, USD | 78,20 | 12-14 | +1,30 % | −4,15 % |
-| Auksas, USD | 3 702,80 | 12-14 | −1,09 % | −2,17 % |
-| Bitcoin, USD | 46 979,83 | 12-14 | −1,27 % | −6,82 % |
+| Auksas, USD | 3 704,30 | 12-14 | −1,05 % | −2,13 % |
+| Bitcoin, USD | 47 139,51 | 12-14 | −0,94 % | −6,51 % |
+
+*⚠ – kaina ne iš naujausios dienos (rinka buvo uždaryta arba Yahoo dar neturi duomenų). Jos pokytis yra tos senesnės dienos ir į „Trumpai“ neįtraukiamas.*
 
 ## Antraštės
 
@@ -84,9 +86,6 @@
 - [Stocks are off to their worst December start since 2018. Now comes Oracle.](https://www.marketwatch.com/story/stocks-are-off-to-their-worst-december-start-since-2018-now-comes-oracle-3c234d88?mod=mw_rss_topstories) <sub>12-14 14:15</sub>
 - [The Anthropic post-IPO quiet period is over. Here’s how Wall Street banks are valuing the AI giant.](https://www.marketwatch.com/story/the-quiet-period-on-anthropic-is-over-how-wall-street-banks-are-valuing-the-ai-giant-ce1d67a5?mod=mw_rss_topstories) <sub>12-14 14:07</sub>
 - [The Triple-A slice of a bond is supposed to be Wall Street’s safest bet. A struggling Syracuse mall proves otherwise.](https://www.marketwatch.com/story/the-triple-a-slice-of-a-bond-is-supposed-to-be-wall-streets-safest-bet-a-struggling-syracuse-mall-proves-otherwise-7649a10f?mod=mw_rss_topstories) <sub>12-14 13:57</sub>
-
-### Yahoo Finance
-*Šaltinis nepasiekiamas: HTTP 404.*
 
 ### ECB pranešimai
 - [ECB adopts opinions on appointment of its future President and two Executive Board members](https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html) <sub>12-14 17:00</sub>
