@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     path.write_text(md, encoding="utf-8")
     (out_dir / "latest.md").write_text(md, encoding="utf-8")
     logging.info("Įrašyta: %s", path)
-    write_site_data(Path(args.site) / "data.json", build_payload(now, config.TIMEZONE, groups, feeds))
+    write_site_data(Path(args.site) / "data.json", build_payload(now, config.TIMEZONE, groups, feeds, config.COMPARISONS))
 
     settings = None if args.no_email else emailer.smtp_settings()
     if settings:

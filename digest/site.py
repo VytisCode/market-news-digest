@@ -11,7 +11,8 @@ from .prices import Quote
 from .render import YIELD_SYMBOLS, newest_date
 
 
-def build_payload(now: datetime, tz: str, groups: dict[str, list[Quote]], feeds: list[FeedResult]) -> dict:
+def build_payload(now: datetime, tz: str, groups: dict[str, list[Quote]], feeds: list[FeedResult],
+                  comparisons: list[tuple[str, list[str]]] | None = None) -> dict:
     newest = newest_date(groups)
 
     def quote(q: Quote) -> dict:
@@ -28,6 +29,7 @@ def build_payload(now: datetime, tz: str, groups: dict[str, list[Quote]], feeds:
     return {
         "generated": now.astimezone(ZoneInfo(tz)).isoformat(timespec="minutes"),
         "timezone": tz,
+        "comparisons": [{"name": n, "symbols": syms} for n, syms in (comparisons or [])],
         "groups": [{"name": g, "quotes": [quote(q) for q in qs]} for g, qs in groups.items()],
         "feeds": [{"name": f.name, "error": f.error,
                    "items": [{"title": h.title, "link": h.link,

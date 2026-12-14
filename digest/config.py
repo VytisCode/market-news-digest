@@ -4,6 +4,7 @@
 INSTRUMENTS: dict[str, list[tuple[str, str]]] = {
     "JAV": [
         ("^GSPC", "S&P 500"),
+        ("^SPXEW", "S&P 500 Equal Weight"),
         ("^DJI", "Dow Jones"),
         ("^IXIC", "Nasdaq Composite"),
         ("^RUT", "Russell 2000"),
@@ -46,3 +47,8 @@ FEEDS: list[tuple[str, str]] = [
 MAX_NEWS_AGE_HOURS = 36
 MAX_ITEMS_PER_FEED = 8
 TIMEZONE = "Europe/Vilnius"
+
+# Palyginimo grafikai dashboard'e: (pavadinimas, [simboliai]). Abu indeksuojami į 100 laikotarpio pradžioje.
+COMPARISONS: list[tuple[str, list[str]]] = [
+    ("S&P 500: lygiavertis vs kapitalizacija", ["^SPXEW", "^GSPC"]),
+]
