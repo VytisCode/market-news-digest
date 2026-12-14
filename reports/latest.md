@@ -1,31 +1,31 @@
 # Pasaulio akcijų rinkų suvestinė, 2026-12-14 (pirmadienis)
 
-*Sugeneruota 2026-12-14 17:26 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
+*Sugeneruota 2026-12-14 17:28 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
 
 ## Trumpai
 
-- Daugiausia pakilo: Nasdaq Composite +0,99 %, DAX (Vokietija) +0,61 %, S&P 500 +0,61 %
+- Daugiausia pakilo: Nasdaq Composite +1,03 %, S&P 500 +0,66 %, DAX (Vokietija) +0,58 %
 - Daugiausia nukrito: S&P/ASX 200 (Australija) −0,10 %
 
 ## JAV
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| S&P 500 | 7 109,08 | 12-14 | +0,61 % | −1,57 % |
-| S&P 500 Equal Weight | 8 602,79 | 12-14 | +0,45 % | −2,27 % |
-| Dow Jones | 49 066,62 | 12-14 | +0,15 % | −2,69 % |
-| Nasdaq Composite | 23 820,63 | 12-14 | +0,99 % | −0,02 % |
-| Russell 2000 | 2 659,70 | 12-14 | +0,51 % | −2,41 % |
-| VIX (nepastovumo indeksas) | 22,50 | 12-14 | −3,23 % | −3,27 % |
+| S&P 500 | 7 112,78 | 12-14 | +0,66 % | −1,52 % |
+| S&P 500 Equal Weight | 8 597,25 | 12-14 | +0,38 % | −2,34 % |
+| Dow Jones | 49 104,45 | 12-14 | +0,23 % | −2,61 % |
+| Nasdaq Composite | 23 829,84 | 12-14 | +1,03 % | +0,02 % |
+| Russell 2000 | 2 658,66 | 12-14 | +0,47 % | −2,44 % |
+| VIX (nepastovumo indeksas) | 22,64 | 12-14 | −2,62 % | −2,67 % |
 
 ## Europa
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| STOXX Europe 600 | 644,78 | 12-14 | +0,17 % | −1,56 % |
-| DAX (Vokietija) | 25 470,70 | 12-14 | +0,61 % | −1,27 % |
-| CAC 40 (Prancūzija) | 8 248,22 | 12-14 | +0,22 % | −1,18 % |
-| FTSE 100 (JK) | 10 799,20 | 12-14 | +0,08 % | −1,62 % |
+| STOXX Europe 600 | 644,64 | 12-14 | +0,15 % | −1,58 % |
+| DAX (Vokietija) | 25 463,09 | 12-14 | +0,58 % | −1,30 % |
+| CAC 40 (Prancūzija) | 8 246,17 | 12-14 | +0,19 % | −1,21 % |
+| FTSE 100 (JK) | 10 798,52 | 12-14 | +0,07 % | −1,63 % |
 
 ## Azija ir Ramusis vandenynas
 
@@ -41,27 +41,27 @@
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| JAV 10 m. obligacijų pajamingumas, % | 4,90 | 12-14 | +0,02 p. p. | −0,11 p. p. |
-| EUR/USD | 1,0748 | 12-14 | −0,13 % | −0,68 % |
-| USD/JPY | 161,86 | 12-14 | +0,19 % | +0,70 % |
-| Brent nafta, USD | 85,39 | 12-14 | +0,73 % | −5,01 % |
-| WTI nafta, USD | 77,98 | 12-14 | +1,01 % | −4,42 % |
-| Auksas, USD | 3 700,60 | 12-14 | −1,15 % | −2,22 % |
-| Bitcoin, USD | 47 034,40 | 12-14 | −1,16 % | −6,72 % |
+| JAV 10 m. obligacijų pajamingumas, % | 4,89 | 12-14 | +0,01 p. p. | −0,11 p. p. |
+| EUR/USD | 1,0749 | 12-14 | −0,12 % | −0,67 % |
+| USD/JPY | 161,87 | 12-14 | +0,19 % | +0,70 % |
+| Brent nafta, USD | 85,35 | 12-14 | +0,68 % | −5,05 % |
+| WTI nafta, USD | 77,99 | 12-14 | +1,02 % | −4,41 % |
+| Auksas, USD | 3 703,80 | 12-14 | −1,07 % | −2,14 % |
+| Bitcoin, USD | 47 094,88 | 12-14 | −1,03 % | −6,60 % |
 
 *⚠ – kaina ne iš naujausios dienos (rinka buvo uždaryta arba Yahoo dar neturi duomenų). Jos pokytis yra tos senesnės dienos ir į „Trumpai“ neįtraukiamas.*
 
 ## Antraštės
 
 ### Investing.com – akcijų rinkos
+- [Anthropic rises as bullish Wall St calls help offset lockup expiry concerns](https://www.investing.com/news/stock-market-news/wall-street-bullish-on-anthropic-as-analysts-initiate-coverage-after-ipo-5084729) <sub>12-14 17:24</sub>
+- [Why is Chipotle Mexican Grill stock sliding today?](https://www.investing.com/news/stock-market-news/why-is-chipotle-mexican-grill-stock-sliding-today-93CH-5085600) <sub>12-14 17:22</sub>
+- [Why is Tesla stock rallying today?](https://www.investing.com/news/stock-market-news/why-is-tesla-stock-rallying-today-93CH-5085598) <sub>12-14 17:17</sub>
+- [Top Massachusetts court bars Kalshi from allowing sports bets on prediction market](https://www.investing.com/news/stock-market-news/top-massachusetts-court-bars-kalshi-from-allowing-sports-bets-on-prediction-market-5085586) <sub>12-14 17:12</sub>
+- [Energy stocks 2027 outlook: Weighing oil surplus risks against supply shocks](https://www.investing.com/news/stock-market-news/energy-stocks-2027-outlook-weighing-oil-surplus-risks-against-supply-shocks-93CH-5085590) <sub>12-14 17:11</sub>
+- [Morocco stocks higher at close of trade; Moroccan All Shares up 1.44%](https://www.investing.com/news/stock-market-news/morocco-stocks-higher-at-close-of-trade-moroccan-all-shares-up-144-5085587) <sub>12-14 17:10</sub>
 - [Why is Micron Technology stock surging today?](https://www.investing.com/news/stock-market-news/why-is-micron-technology-stock-surging-today-93CH-5085582) <sub>12-14 17:02</sub>
 - [Key tech stocks investors should add to their watchlist for 2027](https://www.investing.com/news/stock-market-news/key-tech-stocks-investors-should-add-to-their-watchlist-for-2027-93CH-5085581) <sub>12-14 17:02</sub>
-- [Boeing shares slide as GE engine fix raises fresh 777X uncertainty](https://www.investing.com/news/stock-market-news/boeing-shares-slide-as-ge-engine-fix-raises-fresh-777x-uncertainty-5085572) <sub>12-14 17:00</sub>
-- [TSX opens slightly higher amid mixed commodity trading, better-than-expected CPI](https://www.investing.com/news/stock-market-news/tsx-futures-muted-amid-cautious-trade-ahead-of-jampacked-week-5085151) <sub>12-14 17:00</sub>
-- [Why is SanDisk stock surging today?](https://www.investing.com/news/stock-market-news/why-is-sandisk-stock-surging-today-93CH-5085573) <sub>12-14 16:56</sub>
-- [US Supreme Court turns down Apple Watch import ban case](https://www.investing.com/news/stock-market-news/us-supreme-court-turns-down-apple-watch-import-ban-case-5085569) <sub>12-14 16:55</sub>
-- [Russia to start fining Russian Telegram, YouTube advertisers in January](https://www.investing.com/news/stock-market-news/russia-to-start-fining-russian-telegramyoutube-advertisers-in-january-5085442) <sub>12-14 16:54</sub>
-- [Nasdaq extends opening gains to over 1% as U.S. stocks kick off busy trading week](https://www.investing.com/news/stock-market-news/us-stock-futures-rise-as-wall-st-nurses-weekly-losses-on-ai-rate-jitters-5084169) <sub>12-14 16:47</sub>
 
 ### Investing.com – ekonomika
 - [Belgian parties divided over way forward after government’s collapse](https://www.investing.com/news/economy-news/belgian-parties-divided-over-way-forward-after-governments-collapse-5085579) <sub>12-14 17:00</sub>
