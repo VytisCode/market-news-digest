@@ -39,7 +39,6 @@ FEEDS: list[tuple[str, str]] = [
     ("Investing.com – ekonomika", "https://www.investing.com/rss/news_14.rss"),
     ("CNBC – rinkos", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
     ("MarketWatch – svarbiausios", "https://feeds.content.dowjones.io/public/rss/mw_topstories"),
-    ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex"),
     ("ECB pranešimai", "https://www.ecb.europa.eu/rss/press.html"),
     ("Fed pranešimai", "https://www.federalreserve.gov/feeds/press_all.xml"),
 ]

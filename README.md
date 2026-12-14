@@ -3,7 +3,7 @@
 Kiekvieną darbo dieną apie 07:30 Vilniaus laiku (vasarą 08:30) GitHub Actions paleidžia Python skriptą, kuris:
 
 1. Iš **Yahoo Finance** (per `yfinance`) paima paskutines uždarymo kainas: JAV, Europos ir Azijos indeksus, JAV 10 m. obligacijų pajamingumą, EUR/USD, USD/JPY, naftą, auksą, bitkoiną. Apskaičiuoja pokytį per dieną ir per 5 prekybos dienas.
-2. Iš **RSS srautų** (Investing.com, CNBC, MarketWatch, Yahoo Finance, ECB, Fed) surenka paskutinių 36 val. antraštes su nuorodomis.
+2. Iš **RSS srautų** (Investing.com, CNBC, MarketWatch, ECB, Fed) surenka paskutinių 36 val. antraštes su nuorodomis.
 3. Įrašo suvestinę į `reports/YYYY-MM-DD.md` ir `reports/latest.md` ir išsaugo repozitorijoje.
 4. Jei nustatytas el. paštas, išsiunčia ją laišku (HTML lentelė su spalvotais pokyčiais).
 

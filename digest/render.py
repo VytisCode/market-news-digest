@@ -27,6 +27,24 @@ def fmt_pct(value: float | None) -> str:
     return f"{sign}{fmt_num(abs(value))} %"
 
 
+YIELD_SYMBOLS = {"^TNX", "^FVX", "^TYX", "^IRX"}
+
+
+def fmt_change(q: Quote, period: str) -> str:
+    """Pajamingumams rodomas pokytis procentiniais punktais, kitiems instrumentams – procentais."""
+    if q.symbol in YIELD_SYMBOLS:
+        v = q.change_1d_abs if period == "1d" else q.change_5d_abs
+        if v is None:
+            return "–"
+        sign = "+" if v > 0 else ("−" if v < 0 else "")
+        return f"{sign}{fmt_num(abs(v))} p. p."
+    return fmt_pct(q.change_1d_pct if period == "1d" else q.change_5d_pct)
+
+
+def newest_date(groups: dict[str, list[Quote]]):
+    return max((q.last_date for qs in groups.values() for q in qs if q.last_date), default=None)
+
+
 def _decimals(q: Quote) -> int:
     return 4 if q.symbol.endswith("=X") and "JPY" not in q.symbol else 2
 
@@ -38,8 +56,10 @@ def title_line(now: datetime, tz: str) -> str:
 
 def top_movers(groups: dict[str, list[Quote]], n: int = 3) -> tuple[list[Quote], list[Quote]]:
     """Didžiausi akcijų indeksų pokyčiai per dieną (be obligacijų, valiutų, žaliavų ir VIX)."""
+    # Tik šviežios kainos: pasenusi kaina su vakarykščiu pokyčiu klaidintų.
+    newest = newest_date(groups)
     pool = [q for g, qs in groups.items() if g != "Obligacijos, valiutos ir žaliavos"
-            for q in qs if q.change_1d_pct is not None and q.symbol != "^VIX"]
+            for q in qs if q.change_1d_pct is not None and q.symbol != "^VIX" and q.last_date == newest]
     ranked = sorted(pool, key=lambda q: q.change_1d_pct)
     losers = [q for q in ranked[:n] if q.change_1d_pct < 0]
     gainers = [q for q in reversed(ranked[-n:]) if q.change_1d_pct > 0]
@@ -62,15 +82,21 @@ def render_markdown(now: datetime, tz: str, groups: dict[str, list[Quote]], feed
             out.append("- Daugiausia nukrito: " + ", ".join(f"{q.name} {fmt_pct(q.change_1d_pct)}" for q in losers))
         out.append("")
 
+    newest = newest_date(groups)
     for group, quotes in groups.items():
         out += [f"## {group}", "", "| Instrumentas | Kaina | Data | Per dieną | Per 5 d. |", "|---|---:|---|---:|---:|"]
         for q in quotes:
             if q.error:
                 out.append(f"| {q.name} | – | – | {q.error} | |")
             else:
-                out.append(f"| {q.name} | {fmt_num(q.last, _decimals(q))} | {q.last_date:%m-%d} | "
-                           f"{fmt_pct(q.change_1d_pct)} | {fmt_pct(q.change_5d_pct)} |")
+                stale = " ⚠" if newest and q.last_date < newest else ""
+                out.append(f"| {q.name} | {fmt_num(q.last, _decimals(q))} | {q.last_date:%m-%d}{stale} | "
+                           f"{fmt_change(q, '1d')} | {fmt_change(q, '5d')} |")
         out.append("")
+
+    if any(q.last_date and newest and q.last_date < newest for qs in groups.values() for q in qs):
+        out += ["*⚠ – kaina ne iš naujausios dienos (rinka buvo uždaryta arba Yahoo dar neturi duomenų). "
+                "Jos pokytis yra tos senesnės dienos ir į „Trumpai“ neįtraukiamas.*", ""]
 
     out += ["## Antraštės", ""]
     for f in feeds:
@@ -108,8 +134,8 @@ def render_html(now: datetime, tz: str, groups: dict[str, list[Quote]], feeds: l
                 parts.append(f"<tr><td>{e(q.name)}</td><td colspan='3' style='color:#999'>{e(q.error)}</td></tr>")
                 continue
             parts.append(f"<tr><td>{e(q.name)}</td><td align='right'>{fmt_num(q.last, _decimals(q))}</td>"
-                         f"<td align='right' style='color:{color(q.change_1d_pct)}'>{fmt_pct(q.change_1d_pct)}</td>"
-                         f"<td align='right' style='color:{color(q.change_5d_pct)}'>{fmt_pct(q.change_5d_pct)}</td></tr>")
+                         f"<td align='right' style='color:{color(q.change_1d_pct)}'>{fmt_change(q, '1d')}</td>"
+                         f"<td align='right' style='color:{color(q.change_5d_pct)}'>{fmt_change(q, '5d')}</td></tr>")
         parts.append("</table>")
 
     parts.append("<h3>Antraštės</h3>")

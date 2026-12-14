@@ -96,3 +96,20 @@ def test_main_fails_when_no_data(tmp_path, monkeypatch):
     monkeypatch.setattr(m, "fetch_quotes", lambda inst: [Quote(s, n, None, None, None, None, "x") for s, n in inst])
     monkeypatch.setattr(m, "fetch_feeds", lambda feeds, *a: [FeedResult(n, u, error="x") for n, u in feeds])
     assert m.main(["--out", str(tmp_path), "--no-email"]) == 1
+
+
+def test_stale_quote_excluded_from_movers_and_flagged():
+    from digest.render import render_markdown
+    groups = _groups()
+    stale = compute_quote("^KS11", "Kospi", [(date(2026, 12, 9), 100.0), (date(2026, 12, 10), 90.0)])
+    groups["Azija ir Ramusis vandenynas"].append(stale)
+    gainers, losers = top_movers(groups)
+    assert "Kospi" not in [q.name for q in gainers + losers]
+    md = render_markdown(NOW, "Europe/Vilnius", groups, [])
+    assert "| Kospi | 90,00 | 12-10 ⚠ |" in md
+
+
+def test_yield_change_in_percentage_points():
+    from digest.render import fmt_change
+    q = compute_quote("^TNX", "10y", [(date(2026, 12, 10), 4.85), (date(2026, 12, 11), 4.89)])
+    assert fmt_change(q, "1d") == "+0,04 p. p."
