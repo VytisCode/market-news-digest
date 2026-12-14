@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: daily-digest
@@ -18,6 +20,9 @@ jobs:
   digest:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -38,7 +43,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: python -m digest.main --out reports
+        run: python -m digest.main --out reports --site site
 
       - name: Išsaugoti suvestinę repozitorijoje
         run: |
@@ -51,3 +56,15 @@ jobs:
             git commit -m "Suvestinė $(TZ=Europe/Vilnius date +%F)"
             git push
           fi
+
+      - name: Paruošti svetainę
+        uses: actions/configure-pages@v5
+
+      - name: Įkelti svetainės failus
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publikuoti GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

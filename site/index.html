@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaulio rinkų suvestinė</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
+  --series-1: #257de0; --up: #008a17; --down: #d63a3b; --warn-bg: #fff4d6; --warn: #8a5a00;
+  --accent-bg: #eaf2fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --series-1: #338ced; --up: #0aac23; --down: #eb6263; --warn-bg: #3a2e10; --warn: #e8c06a;
+    --accent-bg: #18263a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+header { padding: 20px 24px 8px; max-width: 1400px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.meta { color: var(--text-secondary); font-size: 13px; }
+main { max-width: 1400px; margin: 0 auto; padding: 8px 24px 40px; display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+h2 { font-size: 15px; margin: 20px 0 8px; color: var(--text-secondary); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .04em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; cursor: pointer; text-align: left; color: inherit; font: inherit; width: 100%; }
+.tile:hover, .tile:focus-visible { border-color: var(--series-1); outline: none; }
+.tile[aria-pressed="true"] { border-color: var(--series-1); background: var(--accent-bg); }
+.tile .name { font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.tile .val { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chg { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; white-space: nowrap; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--text-secondary); }
+.tile .sub { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.tile svg { display: block; width: 100%; height: 34px; margin-top: 6px; }
+.badge { background: var(--warn-bg); color: var(--warn); border-radius: 4px; padding: 0 5px; font-size: 11px; }
+.panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.detail-head h3 { margin: 0; font-size: 17px; }
+.ranges button { background: none; border: 1px solid var(--border); color: var(--text-primary);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+.ranges button[aria-pressed="true"] { background: var(--series-1); border-color: var(--series-1); color: #fff; }
+#chart { position: relative; margin-top: 10px; }
+#chart svg { display: block; width: 100%; height: 280px; }
+#tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; font-size: 12.5px; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  display: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.axis text { fill: var(--text-secondary); font-size: 11px; }
+aside .feed { margin-bottom: 16px; }
+aside .feed h4 { margin: 0 0 6px; font-size: 13.5px; }
+aside ul { list-style: none; padding: 0; margin: 0; }
+aside li { padding: 6px 0; border-top: 1px solid var(--border); }
+aside li:first-child { border-top: 0; }
+aside a { color: var(--text-primary); text-decoration: none; }
+aside a:hover { color: var(--series-1); text-decoration: underline; }
+aside time { color: var(--text-secondary); font-size: 12px; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-secondary); font-size: 13px; }
+footer { max-width: 1400px; margin: 0 auto; padding: 0 24px 30px; color: var(--text-secondary); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pasaulio akcijų rinkų suvestinė</h1>
+  <div class="meta" id="meta">Įkeliama…</div>
+</header>
+<main>
+  <section>
+    <div class="panel" id="detail">
+      <div class="detail-head">
+        <div><h3 id="d-name">–</h3><div class="muted" id="d-sub"></div></div>
+        <div class="ranges" role="group" aria-label="Laikotarpis">
+          <button data-days="31">1 mėn.</button><button data-days="92">3 mėn.</button><button data-days="183" aria-pressed="true">6 mėn.</button>
+        </div>
+      </div>
+      <div id="chart"><svg id="svg" role="img" aria-label="Kainos grafikas"></svg><div id="tip"></div></div>
+    </div>
+    <div id="groups"></div>
+  </section>
+  <aside class="panel">
+    <h2 style="margin-top:0">Antraštės</h2>
+    <div class="muted" style="margin-bottom:12px">Originalo kalba, paskutinės 36 val.</div>
+    <div id="feeds"></div>
+  </aside>
+</main>
+<footer>
+  Kainos: Yahoo Finance (per yfinance), ne realaus laiko. Antraštės: RSS srautai. ⚠ – kaina ne iš naujausios dienos.
+  Informacija skirta mokymui, ne investavimo rekomendacijoms.
+  <a href="https://github.com/VytisCode/market-news-digest" style="color:inherit">Kodas</a>
+</footer>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const nf = (v, d = 2) => v == null ? "–" : v.toLocaleString("lt-LT", { minimumFractionDigits: d, maximumFractionDigits: d });
+const dec = q => (q.symbol.endsWith("=X") && !q.symbol.includes("JPY")) ? 4 : 2;
+const cls = v => v == null || Math.abs(v) < 0.005 ? "flat" : v > 0 ? "up" : "down";
+function chg(q, period) {
+  const v = q.yield ? q[period + "abs"] : q[period];
+  if (v == null) return "–";
+  const arrow = v > 0.0049 ? "▲ +" : v < -0.0049 ? "▼ −" : "";
+  return arrow + nf(Math.abs(v)) + (q.yield ? " p. p." : " %");
+}
+const fmtDate = s => { const [y, m, d] = s.split("-"); return `${y}-${m}-${d}`; };
+let DATA, current, days = 183;
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function svgEl(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+function sparkline(svg, hist) {
+  const pts = hist.slice(-30); if (pts.length < 2) return;
+  const W = 200, H = 34, vs = pts.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs), r = hi - lo || 1;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none");
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${(i / (pts.length - 1) * W).toFixed(1)},${(H - 3 - (p[1] - lo) / r * (H - 6)).toFixed(1)}`).join("");
+  svg.appendChild(svgEl("path", { d, fill: "none", stroke: "var(--series-1)", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke" }));
+}
+
+function renderGroups() {
+  const root = document.getElementById("groups");
+  for (const g of DATA.groups) {
+    root.appendChild(el("h2", {}, g.name));
+    const grid = el("div", { class: "grid" });
+    for (const q of g.quotes) {
+      const b = el("button", { class: "tile", "aria-pressed": "false" });
+      b.appendChild(el("div", { class: "name", title: q.name }, q.name));
+      if (q.error) { b.appendChild(el("div", { class: "muted" }, q.error)); grid.appendChild(b); continue; }
+      const row = el("div", { class: "row" });
+      row.appendChild(el("span", { class: "val" }, nf(q.last, dec(q))));
+      row.appendChild(el("span", { class: "chg " + cls(q.yield ? q.d1abs : q.d1) }, chg(q, "d1")));
+      b.appendChild(row);
+      const sub = el("div", { class: "sub" });
+      const left = el("span", {}, fmtDate(q.date));
+      if (q.stale) { left.append(" "); left.appendChild(el("span", { class: "badge", title: "Kaina ne iš naujausios dienos" }, "⚠ sena")); }
+      sub.appendChild(left);
+      sub.appendChild(el("span", {}, "5 d.: " + chg(q, "d5")));
+      b.appendChild(sub);
+      const s = svgEl("svg", { "aria-hidden": "true" }); sparkline(s, q.history); b.appendChild(s);
+      b.addEventListener("click", () => select(q, b));
+      grid.appendChild(b);
+      if (!current) select(q, b);
+    }
+    root.appendChild(grid);
+  }
+}
+
+function select(q, btn) {
+  current = q;
+  document.querySelectorAll(".tile").forEach(t => t.setAttribute("aria-pressed", "false"));
+  btn.setAttribute("aria-pressed", "true");
+  document.getElementById("d-name").textContent = q.name;
+  document.getElementById("d-sub").innerHTML = "";
+  const sub = document.getElementById("d-sub");
+  sub.append(`${nf(q.last, dec(q))} · ${fmtDate(q.date)} · per dieną `);
+  sub.appendChild(el("span", { class: "chg " + cls(q.yield ? q.d1abs : q.d1) }, chg(q, "d1")));
+  if (q.stale) { sub.append(" "); sub.appendChild(el("span", { class: "badge" }, "⚠ kaina ne iš naujausios dienos")); }
+  drawChart();
+  if (window.innerWidth < 1000 && btn.isConnected && document.readyState === "complete") document.getElementById("detail").scrollIntoView({ behavior: "smooth" });
+}
+
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(v);
+  return { ticks: out, step };
+}
+
+function drawChart() {
+  const svg = document.getElementById("svg"), tip = document.getElementById("tip");
+  svg.innerHTML = ""; tip.style.display = "none";
+  if (!current || !current.history.length) return;
+  const last = new Date(current.history[current.history.length - 1][0]);
+  const from = new Date(last); from.setDate(from.getDate() - days);
+  const pts = current.history.filter(p => new Date(p[0]) >= from);
+  const W = svg.clientWidth || 800, H = 280, m = { l: 64, r: 12, t: 10, b: 26 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const vs = pts.map(p => p[1]); let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const x = i => m.l + (pts.length < 2 ? 0 : i / (pts.length - 1) * (W - m.l - m.r));
+  const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const { ticks, step } = niceTicks(lo, hi);
+  const td = step < 0.01 ? 4 : step < 1 ? 2 : 0;
+  const ax = svgEl("g", { class: "axis" });
+  for (const t of ticks) {
+    ax.appendChild(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: "var(--grid)", "stroke-width": 1 }));
+    const tx = svgEl("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }); tx.textContent = nf(t, td); ax.appendChild(tx);
+  }
+  const nX = Math.min(6, pts.length);
+  for (let k = 0; k < nX; k++) {
+    const i = Math.round(k / Math.max(1, nX - 1) * (pts.length - 1));
+    const tx = svgEl("text", { x: x(i), y: H - 6, "text-anchor": k === 0 ? "start" : k === nX - 1 ? "end" : "middle" });
+    tx.textContent = pts[i][0].slice(5); ax.appendChild(tx);
+  }
+  svg.appendChild(ax);
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  svg.appendChild(svgEl("path", { d, fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round" }));
+  const hair = svgEl("line", { y1: m.t, y2: H - m.b, stroke: "var(--text-secondary)", "stroke-width": 1, visibility: "hidden" });
+  const dot = svgEl("circle", { r: 4.5, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" });
+  svg.append(hair, dot);
+  const hit = svgEl("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent" });
+  svg.appendChild(hit);
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round((px - m.l) / (W - m.l - m.r) * (pts.length - 1))));
+    const cx = x(i), cy = y(pts[i][1]);
+    hair.setAttribute("x1", cx); hair.setAttribute("x2", cx); hair.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", cx); dot.setAttribute("cy", cy); dot.setAttribute("visibility", "visible");
+    tip.textContent = `${pts[i][0]}  ${nf(pts[i][1], dec(current))}`;
+    tip.style.display = "block";
+    const sx = cx * r.width / W, tw = tip.offsetWidth;
+    tip.style.left = Math.min(r.width - tw, Math.max(0, sx - tw / 2)) + "px";
+    tip.style.top = Math.max(0, cy * r.height / H - 38) + "px";
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerleave", () => { hair.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+}
+
+function renderFeeds() {
+  const root = document.getElementById("feeds");
+  for (const f of DATA.feeds) {
+    const box = el("div", { class: "feed" });
+    box.appendChild(el("h4", {}, f.name));
+    if (f.error) { box.appendChild(el("div", { class: "muted" }, "Šaltinis nepasiekiamas: " + f.error)); root.appendChild(box); continue; }
+    if (!f.items.length) { box.appendChild(el("div", { class: "muted" }, "Naujų įrašų nėra.")); root.appendChild(box); continue; }
+    const ul = el("ul");
+    for (const h of f.items) {
+      const li = el("li");
+      if (h.published) {
+        const t = new Date(h.published);
+        li.appendChild(el("time", { datetime: h.published }, t.toLocaleString("lt-LT", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: DATA.timezone })));
+      }
+      const a = el("a", { href: h.link, target: "_blank", rel: "noopener noreferrer" }, h.title);
+      li.appendChild(a); ul.appendChild(li);
+    }
+    box.appendChild(ul); root.appendChild(box);
+  }
+}
+
+document.querySelectorAll(".ranges button").forEach(b => b.addEventListener("click", () => {
+  days = +b.dataset.days;
+  document.querySelectorAll(".ranges button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  drawChart();
+}));
+window.addEventListener("resize", () => drawChart());
+
+fetch("data.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  DATA = d;
+  const g = new Date(d.generated);
+  document.getElementById("meta").textContent =
+    `Atnaujinta ${d.generated.replace("T", " ").slice(0, 16)} (Vilniaus laiku). Kainos ne realaus laiko; atnaujinama darbo dienomis apie 7:30.`;
+  renderGroups(); renderFeeds();
+}).catch(e => { document.getElementById("meta").textContent = "Nepavyko įkelti duomenų: " + e; });
+</script>
+</body>
+</html>

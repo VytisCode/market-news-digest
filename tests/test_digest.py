@@ -85,8 +85,12 @@ def test_main_writes_report_and_skips_email(tmp_path, monkeypatch):
     monkeypatch.delenv("SMTP_USER", raising=False)
     monkeypatch.setattr(m, "fetch_quotes", lambda inst: [compute_quote(s, n, [(date(2026, 12, 11), 1.0)]) for s, n in inst])
     monkeypatch.setattr(m, "fetch_feeds", lambda feeds, *a: [FeedResult(n, u, error="HTTP 403") for n, u in feeds])
-    assert m.main(["--out", str(tmp_path)]) == 0
+    assert m.main(["--out", str(tmp_path), "--site", str(tmp_path / "site")]) == 0
     assert (tmp_path / "latest.md").read_text(encoding="utf-8").startswith("# Pasaulio")
+    import json
+    data = json.loads((tmp_path / "site" / "data.json").read_text(encoding="utf-8"))
+    assert data["groups"][0]["quotes"][0]["history"] == [["2026-12-11", 1.0]]
+    assert data["feeds"][0]["error"] == "HTTP 403"
 
 
 def test_main_fails_when_no_data(tmp_path, monkeypatch):
@@ -95,7 +99,7 @@ def test_main_fails_when_no_data(tmp_path, monkeypatch):
     from digest.prices import Quote
     monkeypatch.setattr(m, "fetch_quotes", lambda inst: [Quote(s, n, None, None, None, None, "x") for s, n in inst])
     monkeypatch.setattr(m, "fetch_feeds", lambda feeds, *a: [FeedResult(n, u, error="x") for n, u in feeds])
-    assert m.main(["--out", str(tmp_path), "--no-email"]) == 1
+    assert m.main(["--out", str(tmp_path), "--site", str(tmp_path / "s"), "--no-email"]) == 1
 
 
 def test_stale_quote_excluded_from_movers_and_flagged():

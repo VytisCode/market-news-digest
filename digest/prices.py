@@ -19,6 +19,7 @@ class Quote:
     error: str | None = None
     change_1d_abs: float | None = None
     change_5d_abs: float | None = None
+    history: list[tuple[date, float]] | None = None
 
 
 def compute_quote(symbol: str, name: str, closes: list[tuple[date, float]]) -> Quote:
@@ -31,7 +32,7 @@ def compute_quote(symbol: str, name: str, closes: list[tuple[date, float]]) -> Q
     d5 = _pct(last, clean[-6][1]) if len(clean) >= 6 else None
     a1 = last - clean[-2][1] if len(clean) >= 2 else None
     a5 = last - clean[-6][1] if len(clean) >= 6 else None
-    return Quote(symbol, name, last, last_date, d1, d5, change_1d_abs=a1, change_5d_abs=a5)
+    return Quote(symbol, name, last, last_date, d1, d5, change_1d_abs=a1, change_5d_abs=a5, history=clean)
 
 
 def _pct(new: float, old: float) -> float | None:
@@ -49,7 +50,7 @@ def _refetch_single(symbol: str, name: str) -> Quote | None:
     """Bendras atsisiuntimas kartais praleidžia paskutinę Azijos rinkų dieną; bandome atskirai."""
     import yfinance as yf
     try:
-        df = yf.Ticker(symbol).history(period="1mo", interval="1d", auto_adjust=False)
+        df = yf.Ticker(symbol).history(period="6mo", interval="1d", auto_adjust=False)
         return compute_quote(symbol, name, _closes_from_history(df))
     except Exception as exc:
         log.warning("%s (atskirai): %s", symbol, exc)
@@ -73,8 +74,8 @@ def _fetch_bulk(instruments: list[tuple[str, str]]) -> list[Quote]:
 
     symbols = [s for s, _ in instruments]
     try:
-        data = yf.download(symbols, period="1mo", interval="1d", auto_adjust=False,
-                           progress=False, group_by="ticker", threads=True)
+        data = yf.download(symbols, period="6mo", interval="1d", auto_adjust=False,
+                           progress=False, group_by="ticker", threads=False)
     except Exception as exc:  # tinklo ar Yahoo klaida: grąžiname klaidas, bet nenulūžtame
         log.warning("yfinance klaida: %s", exc)
         return [Quote(s, n, None, None, None, None, error=str(exc)) for s, n in instruments]

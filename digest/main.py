@@ -12,11 +12,13 @@ from . import config, emailer
 from .news import fetch_feeds
 from .prices import fetch_quotes
 from .render import render_html, render_markdown, title_line
+from .site import build_payload, write_site_data
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Kasdienė rinkų suvestinė")
     ap.add_argument("--out", default="reports", help="katalogas Markdown failams")
+    ap.add_argument("--site", default="site", help="dashboard'o katalogas (įrašomas data.json)")
     ap.add_argument("--no-email", action="store_true", help="nesiųsti el. laiško")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -42,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     path.write_text(md, encoding="utf-8")
     (out_dir / "latest.md").write_text(md, encoding="utf-8")
     logging.info("Įrašyta: %s", path)
+    write_site_data(Path(args.site) / "data.json", build_payload(now, config.TIMEZONE, groups, feeds))
 
     settings = None if args.no_email else emailer.smtp_settings()
     if settings:
