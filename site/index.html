@@ -289,6 +289,20 @@ function drawComparisons() {
       const d = series[0].pts[i][1] - series[1].pts[i][1];
       return `\nSkirtumas: ${d >= 0 ? "+" : "−"}${nf(Math.abs(d))} p.`;
     });
+    // Santykio grafikas: pirmas indeksas padalintas iš antro (nenormuotas)
+    const ratio = dates.map(d => [d, maps[0][d] / maps[1][d]]);
+    const r0 = ratio[0][1], r1 = ratio[ratio.length - 1][1], rc = (r1 / r0 - 1) * 100;
+    const rp = el("div", { class: "panel", style: "margin-top:16px" });
+    rp.appendChild(el("h3", { style: "margin:0;font-size:17px" }, `Santykis: ${qs[0].name} / ${qs[1].name}`));
+    const rsub = el("div", { class: "muted" });
+    rsub.append(`Dabar ${nf(r1, 4)}. Pokytis per laikotarpį: `);
+    rsub.appendChild(el("b", { class: cls(rc) }, (rc >= 0 ? "+" : "−") + nf(Math.abs(rc)) + " %"));
+    rsub.append(". Kylanti linija reiškia, kad vidutinė akcija lenkia didžiąsias; krentanti – kad rinką tempia didžiosios.");
+    rp.appendChild(rsub);
+    const rwrap = el("div", { class: "chart" });
+    const rsvg = svgEl("svg", { role: "img", "aria-label": "Santykio grafikas" }); const rtip = el("div", { class: "tip" });
+    rwrap.append(rsvg, rtip); rp.appendChild(rwrap); root.appendChild(rp);
+    drawLines(rsvg, rtip, [{ name: "Santykis", color: "var(--series-1)", pts: ratio }], v => nf(v, 4));
   }
 }
 
