@@ -1,97 +1,97 @@
-# Pasaulio akcijų rinkų suvestinė, 2026-12-21 (pirmadienis)
+# Pasaulio akcijų rinkų suvestinė, 2026-12-22 (antradienis)
 
-*Sugeneruota 2026-12-21 15:25 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
+*Sugeneruota 2026-12-22 14:54 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
 
 ## Trumpai
 
-- Daugiausia pakilo: Kospi (P. Korėja) +2,72 %, Nikkei 225 (Japonija) +1,58 %, DAX (Vokietija) +1,28 %
+- Daugiausia pakilo: CAC 40 (Prancūzija) +0,62 %, DAX (Vokietija) +0,57 %, STOXX Europe 600 +0,44 %
+- Daugiausia nukrito: Kospi (P. Korėja) −2,21 %, Nikkei 225 (Japonija) −0,69 %, Shanghai Composite (Kinija) −0,59 %
 
 ## JAV
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| S&P 500 | 7 301,33 | 12-18 ⚠ | +1,46 % | +3,33 % |
-| S&P 500 Equal Weight | 8 684,15 | 12-18 ⚠ | +1,14 % | +1,40 % |
-| Dow Jones | 49 574,63 | 12-18 ⚠ | +1,23 % | +1,19 % |
-| Nasdaq Composite | 24 888,18 | 12-18 ⚠ | +1,92 % | +5,51 % |
-| Russell 2000 | 2 687,17 | 12-18 ⚠ | +0,72 % | +1,55 % |
-| VIX (nepastovumo indeksas) | 17,32 | 12-21 | −0,40 % | −29,62 % |
+| S&P 500 | 7 349,16 | 12-21 ⚠ | +0,66 % | +5,22 % |
+| S&P 500 Equal Weight | 8 708,98 | 12-21 ⚠ | +0,29 % | +2,53 % |
+| Dow Jones | 49 799,83 | 12-21 ⚠ | +0,45 % | +2,68 % |
+| Nasdaq Composite | 25 017,28 | 12-21 ⚠ | +0,52 % | +7,33 % |
+| Russell 2000 | 2 695,66 | 12-21 ⚠ | +0,32 % | +2,87 % |
+| VIX (nepastovumo indeksas) | 17,67 | 12-22 | +3,94 % | −30,43 % |
 
 ## Europa
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| STOXX Europe 600 | 647,34 | 12-21 | +0,56 % | +0,81 % |
-| DAX (Vokietija) | 25 790,76 | 12-21 | +1,28 % | +1,71 % |
-| CAC 40 (Prancūzija) | 8 222,24 | 12-21 | +0,83 % | +0,07 % |
-| FTSE 100 (JK) | 10 718,65 | 12-21 | +0,32 % | −0,36 % |
+| STOXX Europe 600 | 649,94 | 12-22 | +0,44 % | +2,40 % |
+| DAX (Vokietija) | 25 933,56 | 12-22 | +0,57 % | +3,15 % |
+| CAC 40 (Prancūzija) | 8 272,84 | 12-22 | +0,62 % | +1,83 % |
+| FTSE 100 (JK) | 10 782,94 | 12-22 | +0,27 % | +1,68 % |
 
 ## Azija ir Ramusis vandenynas
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| Nikkei 225 (Japonija) | 61 438,76 | 12-21 | +1,58 % | +4,70 % |
-| Hang Seng (Honkongas) | 22 214,80 | 12-21 | +0,95 % | −0,53 % |
-| Shanghai Composite (Kinija) | 3 624,26 | 12-21 | +0,12 % | −0,23 % |
-| Kospi (P. Korėja) | 5 290,34 | 12-21 | +2,72 % | +3,10 % |
-| S&P/ASX 200 (Australija) | 8 875,30 | 12-21 | +0,99 % | +0,11 % |
+| Nikkei 225 (Japonija) | 61 013,60 | 12-22 | −0,69 % | +4,84 % |
+| Hang Seng (Honkongas) | 22 230,68 | 12-22 | +0,07 % | +0,47 % |
+| Shanghai Composite (Kinija) | 3 603,06 | 12-22 | −0,59 % | −0,68 % |
+| Kospi (P. Korėja) | 5 173,41 | 12-22 | −2,21 % | +3,26 % |
+| S&P/ASX 200 (Australija) | 8 890,60 | 12-22 | +0,17 % | +0,59 % |
 
 ## Obligacijos, valiutos ir žaliavos
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| JAV 10 m. obligacijų pajamingumas, % | 4,98 | 12-18 ⚠ | +0,01 p. p. | +0,10 p. p. |
-| EUR/USD | 1,0707 | 12-21 | −0,22 % | −0,73 % |
-| USD/JPY | 161,68 | 12-21 | +0,11 % | +0,17 % |
-| Brent nafta, USD | 88,22 | 12-21 | −2,00 % | +4,06 % |
-| WTI nafta, USD | 81,20 | 12-21 | −0,06 % | +4,75 % |
-| Auksas, USD | 3 663,30 | 12-21 | −0,40 % | −0,71 % |
-| Bitcoin, USD | 44 981,05 | 12-21 | −3,07 % | +2,26 % |
+| JAV 10 m. obligacijų pajamingumas, % | 5,01 | 12-21 ⚠ | +0,03 p. p. | +0,15 p. p. |
+| EUR/USD | 1,0694 | 12-22 | +0,13 % | −0,46 % |
+| USD/JPY | 161,67 | 12-22 | −0,01 % | −0,06 % |
+| Brent nafta, USD | 90,15 | 12-22 | −0,51 % | +8,39 % |
+| WTI nafta, USD | 83,04 | 12-22 | +1,34 % | +9,15 % |
+| Auksas, USD | 3 599,20 | 12-22 | −1,01 % | −3,72 % |
+| Bitcoin, USD | 45 200,61 | 12-22 | +0,48 % | +0,96 % |
 
 *⚠ – kaina ne iš naujausios dienos (rinka buvo uždaryta arba Yahoo dar neturi duomenų). Jos pokytis yra tos senesnės dienos ir į „Trumpai“ neįtraukiamas.*
 
 ## Antraštės
 
 ### Investing.com – akcijų rinkos
-- [US Senate passes export-control legislation amid Nvidia concerns](https://www.investing.com/news/stock-market-news/us-senate-passes-exportcontrol-legislation-amid-nvidia-concerns-5097233) <sub>12-21 15:00</sub>
-- [Dollar General upgraded at Stifel as higher-income shoppers trade in](https://www.investing.com/news/stock-market-news/dollar-general-upgraded-at-stifel-as-higherincome-shoppers-trade-in-5098151) <sub>12-21 15:00</sub>
-- [Nasdaq 100 futures hit five-week high as megacaps fuel year-end rally hopes](https://www.investing.com/news/stock-market-news/wall-st-futures-edge-up-as-chips-megacaps-fuel-yearend-rally-hopes-5097760) <sub>12-21 14:54</sub>
-- [Visa vs. Mastercard dividends: which stock is the better compounder](https://www.investing.com/news/stock-market-news/visa-vs-mastercard-dividends-which-stock-is-the-better-compounder-93CH-5098141) <sub>12-21 14:50</sub>
-- [AI poses harder-to-predict risks for insurers in 2027](https://www.investing.com/news/stock-market-news/ai-poses-hardertopredict-risks-for-insurers-in-2027-5097814) <sub>12-21 14:49</sub>
-- [Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.68%](https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-lower-at-close-of-trade-tadawul-all-share-down-068-5098115) <sub>12-21 14:45</sub>
-- [Needham names this medtech stock a top conviction pick for 2027](https://www.investing.com/news/stock-market-news/needham-names-this-medtech-stock-a-top-conviction-pick-for-2027-5098112) <sub>12-21 14:41</sub>
-- [Utility stocks NEE, SO and DUK: valuation risks and income appeal](https://www.investing.com/news/stock-market-news/utility-stocks-nee-so-and-duk-valuation-risks-and-income-appeal-93CH-5098110) <sub>12-21 14:39</sub>
+- [Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.00%](https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-lower-at-close-of-trade-tadawul-all-share-down-000-5100132) <sub>12-22 14:45</sub>
+- [Raymond James lifts Hartford and Kemper, cuts Chubb in 2027 insurance outlook](https://www.investing.com/news/stock-market-news/raymond-james-lifts-hartford-and-kemper-cuts-chubb-in-2027-insurance-outlook-5100130) <sub>12-22 14:43</sub>
+- [Wells Fargo Best Pick Is the Lone Gaming Stock to Bet On With 54% Upside](https://www.investing.com/news/stock-market-news/wells-fargo-best-pick-is-the-lone-gaming-stock-to-bet-on-with-54-upside-5100126) <sub>12-22 14:38</sub>
+- [Why is Gilead Sciences stock surging today?](https://www.investing.com/news/stock-market-news/why-is-gilead-sciences-stock-surging-today-93CH-5100118) <sub>12-22 14:33</sub>
+- [Why is BioAge Labs stock gaining today?](https://www.investing.com/news/stock-market-news/why-is-bioage-labs-stock-gaining-today-93CH-5100109) <sub>12-22 14:30</sub>
+- [Global chip stocks tumble after U.S. House passes sweeping export-control bill](https://www.investing.com/news/stock-market-news/european-chip-stocks-slide-after-us-house-passes-sweeping-exportcontrol-bill-5099703) <sub>12-22 14:24</sub>
+- [5 tech stocks flash momentum warnings despite strong 1-year gains](https://www.investing.com/news/stock-market-news/5-tech-stocks-flash-momentum-warnings-despite-strong-1year-gains-93CH-5100086) <sub>12-22 14:12</sub>
+- [Tech stock futures drop as new U.S. chip export curbs cloud year-end rally hopes](https://www.investing.com/news/stock-market-news/us-stock-futures-steady-after-wall-st-rises-for-4th-consecutive-session-5099206) <sub>12-22 14:12</sub>
 
 ### Investing.com – ekonomika
-- [Dollar falls as market awaits inflation data, minutes later this week](https://www.investing.com/news/economy-news/dollar-off-highs-but-supported-as-traders-prepare-to-stand-down-for-holidays-5097373) <sub>12-21 14:54</sub>
-- [Stocks post gains as investors weigh AI, inflation risks](https://www.investing.com/news/economy-news/shares-rise-in-asia-inflation-and-nvidia-remain-a-risk-5097374) <sub>12-21 14:49</sub>
-- [What do newly announced tariffs mean for next year’s inflation outlook?](https://www.investing.com/news/economy-news/what-do-newly-announced-tariffs-mean-for-next-years-inflation-outlook-5098083) <sub>12-21 14:26</sub>
-- [Fate of Fed’s rate-projection chart uncertain as Warsh retools public communications](https://www.investing.com/news/economy-news/fate-of-feds-rateprojection-chart-uncertain-as-warsh-retools-public-communications-5097795) <sub>12-21 13:42</sub>
-- [Eurozone bond yields rise amid ECB rate hike bets, renewed risk appetite](https://www.investing.com/news/economy-news/eurozone-bond-yields-rise-amid-ecb-rate-hike-bets-renewed-risk-appetite-5097894) <sub>12-21 13:38</sub>
-- [Exclusive-US bank regulators shelve long-awaited liquidity rules, sources say](https://www.investing.com/news/economy-news/exclusiveus-bank-regulators-shelve-longawaited-liquidity-rules-sources-say-5097796) <sub>12-21 13:20</sub>
-- [US Senate bans sexual relations between members and staff](https://www.investing.com/news/economy-news/us-senate-bans-sexual-relations-between-members-and-staff-5097111) <sub>12-21 13:19</sub>
-- [Bank of Portugal raises 2026 growth forecast to 2.4%](https://www.investing.com/news/economy-news/bank-of-portugal-raises-2026-growth-forecast-to-24-93CH-5097773) <sub>12-21 13:03</sub>
+- [Bank of England says Iran-owned Persia International Bank seeks administration](https://www.investing.com/news/economy-news/bank-of-england-says-iranowned-persia-international-bank-seeks-administration-5100099) <sub>12-22 14:20</sub>
+- [Senegal secures $2 billion IMF rescue, paving way for debt restructuring](https://www.investing.com/news/economy-news/imf-approves-2-billion-senegal-programme-waives-deliberate-misreporting-5099378) <sub>12-22 14:12</sub>
+- [Capital Economics lists key economic risks to watch in 2027](https://www.investing.com/news/economy-news/capital-economics-lists-key-economic-risks-to-watch-in-2027-5100048) <sub>12-22 14:02</sub>
+- [Eurozone bond yields climb amid ECB rate hike expectations](https://www.investing.com/news/economy-news/eurozone-bond-yields-climb-amid-ecb-rate-hike-expectations-5100010) <sub>12-22 13:47</sub>
+- [Brazil police carry out searches in money-laundering probe involving Flavio Bolsonaro, sources say](https://www.investing.com/news/economy-news/brazil-police-conduct-raids-in-probe-involving-flavio-bolsonaro-sources-say-5099872) <sub>12-22 13:36</sub>
+- [Analysis-Megadeals to drive global M&A surge into 2027, bankers say](https://www.investing.com/news/economy-news/analysismegadeals-to-drive-global-ma-surge-into-2027-bankers-say-5099494) <sub>12-22 12:30</sub>
+- [European shares rise and Wall Street looks weaker on US chip curbs](https://www.investing.com/news/economy-news/asian-shares-drift-as-us-chip-curb-sours-ai-mood-5099298) <sub>12-22 12:18</sub>
+- [Euro finds small relief ahead of this week’s US inflation print](https://www.investing.com/news/economy-news/dollar-holds-ground-ahead-of-key-us-inflation-reading-5099269) <sub>12-22 12:00</sub>
 
 ### CNBC – rinkos
-*Naujų įrašų nėra (atmesta senų: 30).*
+- [China's record-low bond yields are stoking worries of a Japan-style stagnation](https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html) <sub>12-22 04:48</sub>
 
 ### MarketWatch – svarbiausios
-- [SpaceX is taking another shot at an elusive move that could unlock rocketry’s biggest prize](https://www.marketwatch.com/story/spacex-is-taking-another-shot-at-an-elusive-move-that-could-unlock-rocketrys-biggest-prize-8b077c8e?mod=mw_rss_topstories) <sub>12-21 15:04</sub>
-- [Look past the Santa Claus rally. Here’s where two Wall Street strategists see buying opportunities for 2027.](https://www.marketwatch.com/story/look-past-the-santa-claus-rally-heres-where-two-wall-street-strategists-see-buying-opportunities-for-2027-0101b463?mod=mw_rss_topstories) <sub>12-21 14:24</sub>
-- [Citadel Securities dodged the AI-stock slump. Now a sudden shift in how companies use the service has it turning bullish.](https://www.marketwatch.com/story/is-the-ai-slump-over-citadel-securities-just-turned-bullish-for-the-first-time-since-summer-3196d095?mod=mw_rss_topstories) <sub>12-21 14:24</sub>
-- [‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?](https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories) <sub>12-21 14:15</sub>
-- [How to take Warren Buffett’s advice — and provide a child with a gift to lower their financial stress, possibly for a lifetime](https://www.marketwatch.com/story/how-to-take-warren-buffetts-advice-and-provide-a-child-with-a-gift-to-lower-their-financial-stress-possibly-for-a-lifetime-f4ffcc82?mod=mw_rss_topstories) <sub>12-21 14:00</sub>
-- [A $1.6 trillion retirement wave is coming for your S&P 500 index fund, Bank of America warns](https://www.marketwatch.com/story/a-1-6-trillion-retirement-wave-is-coming-for-your-s-p-500-index-fund-bank-of-america-warns-a89f812f?mod=mw_rss_topstories) <sub>12-21 13:21</sub>
-- [My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?](https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories) <sub>12-21 13:15</sub>
-- [The three hurdles holding back stocks are gone, says Morgan Stanley. Here’s where to put your money next.](https://www.marketwatch.com/story/the-three-hurdles-holding-back-stocks-are-gone-says-morgan-stanley-heres-where-to-put-your-money-next-c109fccc?mod=mw_rss_topstories) <sub>12-21 12:21</sub>
+- [Why four trading days could put 8,500 in play for the S&P 500 by mid-2027](https://www.marketwatch.com/story/why-four-trading-days-could-put-8-500-in-play-for-the-s-p-500-by-mid-2027-bef6274c?mod=mw_rss_topstories) <sub>12-22 14:37</sub>
+- [Medicare Advantage’s biggest winner in 2026? Humana’s stock.](https://www.marketwatch.com/story/medicare-advantages-biggest-winner-in-2026-humanas-stock-930c862f?mod=mw_rss_topstories) <sub>12-22 14:31</sub>
+- [Investors are bullish on AI returns — even as 73% think spending peaks in two years](https://www.marketwatch.com/story/investors-are-bullish-on-artificial-intelligence-returns-even-as-73-think-spending-peaks-in-two-years-f6be1957?mod=mw_rss_topstories) <sub>12-22 14:10</sub>
+- [Why history suggests the S&P 500 can reach 8,500 by May, according to Tom Lee](https://www.marketwatch.com/story/why-history-suggests-the-s-p-500-can-reach-8-500-by-may-according-to-tom-lee-8bc9ed12?mod=mw_rss_topstories) <sub>12-22 13:57</sub>
+- [Nvidia and ASML’s stocks fall after Congress passes the Match Act. Why Beijing may hold its fire.](https://www.marketwatch.com/story/nvidia-and-asml-stock-fall-after-congress-passes-the-match-act-why-beijing-may-hold-its-fire-e17ea024?mod=mw_rss_topstories) <sub>12-22 12:57</sub>
+- [Goldman’s economics team got more right than wrong — except the part that mattered most to your wallet](https://www.marketwatch.com/story/goldmans-economics-team-got-more-right-than-wrong-except-the-part-that-mattered-most-to-your-wallet-026dc1c2?mod=mw_rss_topstories) <sub>12-22 12:18</sub>
+- [My friend of 35 years is obsessed with other people’s mortgages and house values. Is it time to end the friendship?](https://www.marketwatch.com/story/my-friend-of-35-years-is-obsessed-with-other-peoples-mortgages-and-house-values-is-it-time-to-end-the-friendship-403157cf?mod=mw_rss_topstories) <sub>12-22 12:15</sub>
+- [Why Citi says stocks have room to breathe right now, yet are missing a crucial spark](https://www.marketwatch.com/story/why-citi-says-stocks-have-room-to-breathe-right-now-yet-are-missing-a-crucial-spark-9c095461?mod=mw_rss_topstories) <sub>12-22 12:13</sub>
 
 ### ECB pranešimai
 - [ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers](https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html) <sub>12-21 13:00</sub>
 - [Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework](https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html) <sub>12-21 13:00</sub>
-- [Philip R. Lane: The December 2026 monetary policy decision](https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf) <sub>12-21 02:00</sub>
 
 ### Fed pranešimai
-*Naujų įrašų nėra (atmesta senų: 20).*
+- [Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm) <sub>12-21 23:00</sub>
 
 ---
 Kainų šaltinis: Yahoo Finance (per yfinance). Antraščių šaltiniai: išvardyti RSS srautai. Duomenys gali vėluoti arba būti netikslūs; prieš priimdami sprendimus, patikrinkite oficialiuose šaltiniuose.
