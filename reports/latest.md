@@ -1,96 +1,96 @@
-# Pasaulio akcijų rinkų suvestinė, 2026-12-30 (trečiadienis)
+# Pasaulio akcijų rinkų suvestinė, 2026-12-31 (ketvirtadienis)
 
-*Sugeneruota 2026-12-30 15:01 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
+*Sugeneruota 2026-12-31 15:22 (Europe/Vilnius). Kainos yra paskutinės prieinamos dienos uždarymo arba naujausios Yahoo Finance kainos, ne realaus laiko kotiruotės. Antraštės pateikiamos originalo kalba, be vertimo ir be apibendrinimo.*
 
 ## Trumpai
 
-- Daugiausia pakilo: Hang Seng (Honkongas) +1,01 %, Shanghai Composite (Kinija) +0,59 %, Nikkei 225 (Japonija) +0,50 %
-- Daugiausia nukrito: Kospi (P. Korėja) −1,16 %, S&P/ASX 200 (Australija) −0,02 %
+- Daugiausia pakilo: Shanghai Composite (Kinija) +0,76 %, Hang Seng (Honkongas) +0,22 %, FTSE 100 (JK) +0,05 %
+- Daugiausia nukrito: S&P/ASX 200 (Australija) −0,90 %, CAC 40 (Prancūzija) −0,32 %
 
 ## JAV
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| S&P 500 | 7 393,40 | 12-29 ⚠ | −0,34 % | +0,60 % |
-| S&P 500 Equal Weight | 8 812,07 | 12-29 ⚠ | −0,17 % | +1,18 % |
-| Dow Jones | 50 455,94 | 12-29 ⚠ | −0,05 % | +1,32 % |
-| Nasdaq Composite | 24 936,33 | 12-29 ⚠ | −0,61 % | −0,32 % |
-| Russell 2000 | 2 686,33 | 12-29 ⚠ | −0,22 % | −0,35 % |
-| VIX (nepastovumo indeksas) | 15,55 | 12-30 | 0,00 % | −10,37 % |
+| S&P 500 | 7 331,44 | 12-30 ⚠ | −0,84 % | +0,18 % |
+| S&P 500 Equal Weight | 8 731,18 | 12-30 ⚠ | −0,92 % | +0,39 % |
+| Dow Jones | 49 962,51 | 12-30 ⚠ | −0,98 % | +0,36 % |
+| Nasdaq Composite | 24 729,82 | 12-30 ⚠ | −0,83 % | −0,07 % |
+| Russell 2000 | 2 645,18 | 12-30 ⚠ | −1,53 % | −1,18 % |
+| VIX (nepastovumo indeksas) | 18,08 | 12-31 | +7,49 % | +15,31 % |
 
 ## Europa
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| STOXX Europe 600 | 663,07 | 12-30 | +0,16 % | +2,47 % |
-| DAX (Vokietija) | 26 559,42 | 12-30 | +0,25 % | +3,00 % |
-| CAC 40 (Prancūzija) | 8 397,23 | 12-30 | +0,01 % | +1,57 % |
-| FTSE 100 (JK) | 10 956,52 | 12-30 | +0,10 % | +1,89 % |
+| STOXX Europe 600 | 663,04 | 12-31 | 0,00 % | +1,92 % |
+| DAX (Vokietija) | 26 585,06 | 12-30 ⚠ | +0,35 % | +3,09 % |
+| CAC 40 (Prancūzija) | 8 377,92 | 12-31 | −0,32 % | +0,27 % |
+| FTSE 100 (JK) | 10 954,15 | 12-31 | +0,05 % | +1,41 % |
 
 ## Azija ir Ramusis vandenynas
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| Nikkei 225 (Japonija) | 61 060,46 | 12-30 | +0,50 % | +1,44 % |
-| Hang Seng (Honkongas) | 22 723,81 | 12-30 | +1,01 % | +2,22 % |
-| Shanghai Composite (Kinija) | 3 583,57 | 12-30 | +0,59 % | +0,14 % |
-| Kospi (P. Korėja) | 5 177,80 | 12-30 | −1,16 % | +0,08 % |
-| S&P/ASX 200 (Australija) | 9 075,80 | 12-30 | −0,02 % | +2,26 % |
+| Nikkei 225 (Japonija) | 61 060,46 | 12-30 ⚠ | +0,50 % | +1,44 % |
+| Hang Seng (Honkongas) | 22 773,48 | 12-31 | +0,22 % | +0,80 % |
+| Shanghai Composite (Kinija) | 3 610,97 | 12-31 | +0,76 % | +0,76 % |
+| Kospi (P. Korėja) | 5 177,80 | 12-30 ⚠ | −1,16 % | +0,08 % |
+| S&P/ASX 200 (Australija) | 8 994,50 | 12-31 | −0,90 % | +1,17 % |
 
 ## Obligacijos, valiutos ir žaliavos
 
 | Instrumentas | Kaina | Data | Per dieną | Per 5 d. |
 |---|---:|---|---:|---:|
-| JAV 10 m. obligacijų pajamingumas, % | 5,06 | 12-29 ⚠ | +0,03 p. p. | +0,05 p. p. |
-| EUR/USD | 1,0609 | 12-30 | −0,63 % | −0,91 % |
-| USD/JPY | 162,51 | 12-30 | −0,05 % | +0,51 % |
-| Brent nafta, USD | 85,07 | 12-30 | −4,81 % | −9,40 % |
-| WTI nafta, USD | 76,69 | 12-30 | −2,84 % | −9,07 % |
-| Auksas, USD | 3 539,00 | 12-30 | −0,71 % | −1,89 % |
-| Bitcoin, USD | 48 560,39 | 12-30 | +1,10 % | −2,60 % |
+| JAV 10 m. obligacijų pajamingumas, % | 5,06 | 12-30 ⚠ | −0,01 p. p. | +0,05 p. p. |
+| EUR/USD | 1,0579 | 12-31 | −0,48 % | −1,16 % |
+| USD/JPY | 162,60 | 12-31 | −0,09 % | +0,61 % |
+| Brent nafta, USD | 89,03 | 12-31 | +2,30 % | −1,79 % |
+| WTI nafta, USD | 80,71 | 12-31 | +5,70 % | −0,71 % |
+| Auksas, USD | 3 564,00 | 12-31 | +0,86 % | −1,51 % |
+| Bitcoin, USD | 50 900,11 | 12-31 | +1,93 % | +3,25 % |
 
 *⚠ – kaina ne iš naujausios dienos (rinka buvo uždaryta arba Yahoo dar neturi duomenų). Jos pokytis yra tos senesnės dienos ir į „Trumpai“ neįtraukiamas.*
 
 ## Antraštės
 
 ### Investing.com – akcijų rinkos
-- [Canada futures flat ahead of Fed minutes; tests TSX’s 12% annual rally](https://www.investing.com/news/stock-market-news/canada-futures-flat-ahead-of-fed-minutes-tests-tsxs-12-annual-rally-5107307) <sub>12-30 14:54</sub>
-- [Why is Zscaler stock climbing today?](https://www.investing.com/news/stock-market-news/why-is-zscaler-stock-climbing-today-93CH-5107306) <sub>12-30 14:52</sub>
-- [Why is Okta stock surging today?](https://www.investing.com/news/stock-market-news/why-is-okta-stock-surging-today-93CH-5107304) <sub>12-30 14:52</sub>
-- [Oracle vs Microsoft: comparing AI valuations and investment cases](https://www.investing.com/news/stock-market-news/oracle-vs-microsoft-comparing-ai-valuations-and-investment-cases-93CH-5107298) <sub>12-30 14:49</sub>
-- [Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.18%](https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-higher-at-close-of-trade-tadawul-all-share-up-018-5107295) <sub>12-30 14:45</sub>
-- [Kering shares hit after Gucci owner’s CEO calls clients ’crazies’ to ’milk like cows’](https://www.investing.com/news/stock-market-news/gucci-ceo-regrets-choice-of-words-in-leaked-video-says-remarks-taken-out-of-context-5107121) <sub>12-30 14:42</sub>
-- [Sharon AI stock soars on fresh funding, $920 million compute deal](https://www.investing.com/news/stock-market-news/sharon-ai-stock-soars-on-fresh-funding-920-million-compute-deal-5107287) <sub>12-30 14:40</sub>
-- [Cybersecurity stocks’ 2027 upside potential: Biggest names compared](https://www.investing.com/news/stock-market-news/cybersecurity-stocks-2027-upside-potential-biggest-names-compared-93CH-5107270) <sub>12-30 14:26</sub>
+- [GM vs Ford vs Stellantis: ranking the best hold through 2027](https://www.investing.com/news/stock-market-news/gm-vs-ford-vs-stellantis-ranking-the-best-hold-through-2027-93CH-5108716) <sub>12-31 14:59</sub>
+- [Top cybersecurity stocks to watch for 2027: PANW, CRWD and FTNT](https://www.investing.com/news/stock-market-news/top-cybersecurity-stocks-to-watch-for-2027-panw-crwd-and-ftnt-93CH-5108715) <sub>12-31 14:58</sub>
+- [Canada futures flat on New Year’s Eve, caps 11.4% annual gain](https://www.investing.com/news/stock-market-news/canada-futures-flat-on-new-years-eve-caps-114-annual-gain-5108714) <sub>12-31 14:58</sub>
+- [Boeing vs Airbus: valuation risks and 2027 outlook compared](https://www.investing.com/news/stock-market-news/boeing-vs-airbus-valuation-risks-and-2027-outlook-compared-93CH-5108711) <sub>12-31 14:56</sub>
+- [Gucci-owner Kering discarded 157,000 bags, shoes worth tens of millions in 2025](https://www.investing.com/news/stock-market-news/gucciowner-kering-discarded-157000-bags-shoes-worth-tens-of-millions-in-2025-5108701) <sub>12-31 14:55</sub>
+- [Dividend safety check: PEP, KMB, and WEC for a 2027 income portfolio](https://www.investing.com/news/stock-market-news/dividend-safety-check-pep-kmb-and-wec-for-a-2027-income-portfolio-93CH-5108706) <sub>12-31 14:54</sub>
+- [Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.17%](https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-higher-at-close-of-trade-tadawul-all-share-up-017-5108703) <sub>12-31 14:45</sub>
+- [Why is Coinbase stock rallying on New Year’s Eve?](https://www.investing.com/news/stock-market-news/why-is-coinbase-stock-rallying-on-new-years-eve-93CH-5108699) <sub>12-31 14:32</sub>
 
 ### Investing.com – ekonomika
-- [Markets in 2026: Bombs, bonds and bots](https://www.investing.com/news/economy-news/markets-in-2026-bombs-bonds-and-bots-5107292) <sub>12-30 14:48</sub>
-- [Nasdaq, S&P 500 futures steady as chip stocks recover; Fed minutes in focus](https://www.investing.com/news/economy-news/wall-st-futures-subdued-as-ai-jitters-persist-fed-minutes-on-tap-5107219) <sub>12-30 14:48</sub>
-- [Analysis-Investors eye space as extension of AI infrastructure bets​](https://www.investing.com/news/economy-news/analysisinvestors-eye-space-as-extension-of-ai-infrastructure-bets-5107202) <sub>12-30 14:00</sub>
-- [Portugal inflation eases to 3.0% in December](https://www.investing.com/news/economy-news/portugal-inflation-eases-to-30-in-december-5107218) <sub>12-30 13:17</sub>
-- [Fed minutes to detail debate over inflation, longer-term economic changes](https://www.investing.com/news/economy-news/fed-minutes-to-detail-debate-over-inflation-longerterm-economic-changes-5107207) <sub>12-30 13:07</sub>
-- [India asks banks to simulate cyberattacks as AI-powered threats mount, sources say](https://www.investing.com/news/economy-news/exclusiveindia-asks-banks-to-simulate-cyberattacks-as-aipowered-threats-mount-sources-say-5107111) <sub>12-30 12:36</sub>
-- [Dollar climbs, hovers near 22-month high ahead of Fed minutes; yen firms](https://www.investing.com/news/economy-news/dollar-perched-near-22month-high-ahead-of-fed-minutes-5107008) <sub>12-30 12:31</sub>
-- [European shares set for best month since April; Fed minutes eyed](https://www.investing.com/news/economy-news/european-shares-set-for-best-month-since-april-fed-minutes-eyed-5107137) <sub>12-30 11:42</sub>
+- [China vows to prioritise jobs, extend social insurance to more gig workers](https://www.investing.com/news/economy-news/china-vows-to-prioritise-jobs-extend-social-insurance-to-more-gig-workers-5108707) <sub>12-31 15:00</sub>
+- [Why TD Cowen says 2027 starts with 10 policy questions and little certainty](https://www.investing.com/news/economy-news/why-td-cowen-says-2027-starts-with-10-policy-questions-and-little-certainty-5108702) <sub>12-31 14:43</sub>
+- [Oil and copper jump as Trump imposes new tariffs and speculation grows over Iran](https://www.investing.com/news/economy-news/stocks-dip-dollar-stands-tall-as-ai-worries-loom-over-2027-5108446) <sub>12-31 14:18</sub>
+- [Indian bonds suffer worst year since 2022 on oil shock, rate hikes](https://www.investing.com/news/economy-news/indian-bonds-suffer-worst-year-since-2022-on-oil-shock-rate-hikes-5108684) <sub>12-31 14:12</sub>
+- [Analysis-From solar power to alleged spying: Trump strikes threaten China-Cuba ties](https://www.investing.com/news/economy-news/analysisfrom-solar-power-to-alleged-spying-trump-strikes-threaten-chinacuba-ties-5108666) <sub>12-31 14:00</sub>
+- [Wall St set for weakest year since 2022 as AI jitters, rate hikes dent appetite](https://www.investing.com/news/economy-news/wall-st-set-for-weakest-year-since-2022-as-ai-jitters-rate-hikes-dent-appetite-5108661) <sub>12-31 14:00</sub>
+- [Morgan Stanley sees Fed hiking 3 times in 2027](https://www.investing.com/news/economy-news/morgan-stanley-sees-fed-hiking-3-times-in-2027-5108650) <sub>12-31 13:38</sub>
+- [Jobs data could provide early 2027 jolt for US stocks](https://www.investing.com/news/economy-news/jobs-data-could-provide-early-2027-jolt-for-us-stocks-5108602) <sub>12-31 13:07</sub>
 
 ### CNBC – rinkos
-*Naujų įrašų nėra (atmesta senų: 30).*
+- [China's factory activity contracts for a third straight month](https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html) <sub>12-31 04:42</sub>
 
 ### MarketWatch – svarbiausios
-- [6 stocks that look attractive because they are beaten down by tax-loss selling](https://www.marketwatch.com/story/6-stocks-that-look-attractive-because-they-are-beaten-down-by-tax-loss-selling-4012b457?mod=mw_rss_topstories) <sub>12-30 14:30</sub>
-- [Retirees fear their 401(k)s will run dry. So why do the rest of us treat our paychecks as infinite?](https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories) <sub>12-30 14:15</sub>
-- [Wall Street faces two ‘death crosses.’ Can Santa Claus still deliver a rally?](https://www.marketwatch.com/story/wall-street-faces-two-death-crosses-can-santa-claus-still-deliver-a-rally-9c23e60d?mod=mw_rss_topstories) <sub>12-30 14:01</sub>
-- [The SpaceX ‘safety net’ is gone. Now Tesla has to turn hype into reality.](https://www.marketwatch.com/story/the-spacex-safety-net-is-gone-now-tesla-has-to-turn-hype-into-reality-e88ab099?mod=mw_rss_topstories) <sub>12-30 14:00</sub>
-- [The Fed may be finished hiking rates sooner than markets think. Why this strategist sees a dovish pivot coming.](https://www.marketwatch.com/story/the-fed-may-be-finished-hiking-sooner-than-markets-think-why-this-strategist-sees-a-dovish-pivot-coming-ef6173a3?mod=mw_rss_topstories) <sub>12-30 13:47</sub>
-- [AI’s top CEOs to face off with new Democratic-led Congress. Why more safety rules could benefit Big Tech.](https://www.marketwatch.com/story/ais-top-ceos-to-face-off-with-new-democratic-led-congress-why-more-safety-rules-could-benefit-big-tech-4a8c995d?mod=mw_rss_topstories) <sub>12-30 13:27</sub>
-- [My late brother left 70% of his estate to his favorite charities. How can I undo this?](https://www.marketwatch.com/story/my-brother-left-70-of-his-estate-to-charities-can-i-challenge-these-beneficiary-designations-3130aff3?mod=mw_rss_topstories) <sub>12-30 13:15</sub>
-- [‘I found him researching a trip to Japan’: My husband, 62, wants to retire. Is it selfish to ask him to wait?](https://www.marketwatch.com/story/i-found-him-researching-a-trip-to-japan-my-husband-62-wants-to-retire-is-it-selfish-to-ask-him-to-wait-b707e43a?mod=mw_rss_topstories) <sub>12-30 12:15</sub>
+- [The year’s most popular Moneyist letter came from a Walmart worker in his 70s](https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories) <sub>12-31 15:15</sub>
+- [My financial planner is targeting a 12% return in my 60s. Is that realistic?](https://www.marketwatch.com/story/my-financial-planner-is-targeting-a-12-return-in-my-60s-is-that-realistic-5b88fb27?mod=mw_rss_topstories) <sub>12-31 15:15</sub>
+- [The unlikely driver of value stocks’ dramatic outperformance this year](https://www.marketwatch.com/story/the-secret-to-value-stocks-blowout-success-in-2026-came-from-an-unlikely-source-4b4ef36a?mod=mw_rss_topstories) <sub>12-31 14:48</sub>
+- [Forget the ‘death cross.’ The stock market just flashed a buy signal.](https://www.marketwatch.com/story/forget-the-death-cross-the-stock-market-just-flashed-a-buy-signal-dc52bb7e?mod=mw_rss_topstories) <sub>12-31 14:31</sub>
+- [Wall Street’s 21 ‘favorite’ stocks for 2027 include one down 47% this year. Plus, a Warren Buffett moment we’ll cherish.](https://www.marketwatch.com/story/wall-streets-21-favorite-stocks-for-2027-include-one-down-47-this-year-plus-a-warren-buffett-moment-well-cherish-bbbaaa14?mod=mw_rss_topstories) <sub>12-31 14:31</sub>
+- [After a brutal year-end selloff, Wall Street sees Micron’s stock regaining its mojo in 2027](https://www.marketwatch.com/story/after-a-brutal-year-end-selloff-wall-street-sees-microns-stock-regaining-its-mojo-in-2027-fee9dcd3?mod=mw_rss_topstories) <sub>12-31 14:30</sub>
+- [My late brother left 70% of his estate to his favorite charities. How can I undo this?](https://www.marketwatch.com/story/my-brother-left-70-of-his-estate-to-charities-can-i-challenge-these-beneficiary-designations-3130aff3?mod=mw_rss_topstories) <sub>12-31 14:15</sub>
+- [Why Elon Musk’s $1 trillion target for SpaceX revenue in 2027 isn’t as ‘outlandish’ as it sounds](https://www.marketwatch.com/story/why-elon-musks-1-trillion-target-for-spacex-revenue-in-2027-isnt-as-outlandish-as-it-sounds-5f48c2e1?mod=mw_rss_topstories) <sub>12-31 14:00</sub>
 
 ### ECB pranešimai
 *Naujų įrašų nėra (atmesta senų: 15).*
 
 ### Fed pranešimai
-- [Agencies release annual asset-size thresholds under Community Reinvestment Act regulations](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm) <sub>12-29 21:00</sub>
+- [Minutes of the Federal Open Market Committee, December 8-9, 2026](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm) <sub>12-30 21:00</sub>
 
 ---
 Kainų šaltinis: Yahoo Finance (per yfinance). Antraščių šaltiniai: išvardyti RSS srautai. Duomenys gali vėluoti arba būti netikslūs; prieš priimdami sprendimus, patikrinkite oficialiuose šaltiniuose.
