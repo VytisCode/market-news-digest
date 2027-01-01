@@ -19,7 +19,7 @@ def sc_hook(c):
     head = pl.line(rows, GOLD, upto)
     text(d, 80, 450, num(rows[-1][1]) + " %", 200, style="Bold")  # kabliukas matomas nuo pirmo kadro
     text(d, 80, 530, "2026 m. pabaiga", 38, GOLD, "SemiBold")
-    if head[0] < 2025.9:  # skaitiklis keliauja kartu su linija
+    if head[0] < 2025:  # skaitiklis keliauja kartu su linija
         pill(d, pl.X(head[0]), pl.Y(head[1]) - 60, f"{int(round(head[0]))}: {num(head[1])} %", 36, bg=INK)
     a = c.b(1)
     if a > 0:  # 5 % kartelė ir paskutinis kartas, kai ji buvo viršyta
