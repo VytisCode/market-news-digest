@@ -6,6 +6,9 @@ on:
     # GitHub suplanuotus paleidimus kartais vėluoja 5–30 min.
     - cron: "30 5 * * 1-5"
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["video/**", "site/**", ".github/workflows/daily.yml"]
 
 permissions:
   contents: write
@@ -40,9 +43,10 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: python -m digest.main --out reports --site site
+        run: python -m digest.main --out reports --site site ${{ github.event_name == 'push' && '--no-email' || '' }}
 
       - name: Išsaugoti suvestinę repozitorijoje
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,6 +58,15 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+      - name: Sukurti naujausią rinkų video
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-inter fontconfig
+          pip install pillow edge-tts
+          file="$(ls video/episodes/*.json | sort | tail -1)"
+          python video/render.py "$file" --out site/rinkos.mp4
 
       - uses: actions/configure-pages@v5
 

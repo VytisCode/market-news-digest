@@ -2,6 +2,7 @@ name: Rinkų video
 
 on:
   push:
+    branches-ignore: [main]
     paths: ["video/**", ".github/workflows/video.yml"]
   workflow_dispatch:
     inputs:
