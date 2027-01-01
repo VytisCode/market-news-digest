@@ -17,8 +17,10 @@ def sc_hook(c):
     for y in (2000, 2008, 2020, 2026):
         text(d, pl.X(y), 1316, str(y), 28, MUTE, anchor="ms")
     head = pl.line(rows, GOLD, upto)
-    text(d, 80, 450, num(head[1]) + " %", 200, style="Bold")
-    text(d, 80, 530, f"{int(round(head[0]))} m. pabaiga", 38, GOLD, "SemiBold")
+    text(d, 80, 450, num(rows[-1][1]) + " %", 200, style="Bold")  # kabliukas matomas nuo pirmo kadro
+    text(d, 80, 530, "2026 m. pabaiga", 38, GOLD, "SemiBold")
+    if head[0] < 2025.9:  # skaitiklis keliauja kartu su linija
+        pill(d, pl.X(head[0]), pl.Y(head[1]) - 60, f"{int(round(head[0]))}: {num(head[1])} %", 36, bg=INK)
     a = c.b(1)
     if a > 0:  # 5 % kartelė ir paskutinis kartas, kai ji buvo viršyta
         y = pl.Y(5)
