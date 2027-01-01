@@ -1,0 +1,39 @@
+name: Rinkų video
+
+on:
+  push:
+    paths: ["video/**", ".github/workflows/video.yml"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Epizodo failas (tuščia = naujausias)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Įdiegti įrankius
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-inter fontconfig
+          pip install pillow edge-tts
+      - name: Sukurti video
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          file="${EPISODE:-$(ls video/episodes/*.json | sort | tail -1)}"
+          python video/render.py "$file" --out "rinkos-$(basename "$file" .json).mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rinku-video
+          path: rinkos-*.mp4
+          retention-days: 30
