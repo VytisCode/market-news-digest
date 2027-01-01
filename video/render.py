@@ -1,21 +1,28 @@
-"""Rinkų video: epizodo JSON -> vertikalus MP4 su balsu ir subtitrais.
+"""Rinkų video: epizodo failas + istorijos duomenys -> vertikalus MP4 su balsu.
 
-python video/render.py video/episodes/2027-01-01.json            # su balsu (edge-tts)
-python video/render.py EPIZODAS.json --silent                    # be balso
-python video/render.py EPIZODAS.json --sheet kadrai.png          # tik kadrų apžvalga
+python video/render.py video/episodes/2027-01-01.py              # su balsu (edge-tts)
+python video/render.py EPIZODAS.py --silent                    # be balso
+python video/render.py EPIZODAS.py --sheet kadrai.png          # kadrai kas sakinį, be video
+
+Principas: kiekvienas sakinys turi savo vaizdo įvykį (žr. .claude/skills/rinku-video).
+Scenos funkcija gauna c: c.b(i) – i-tojo sakinio progresas 0..1, c.t – sekundės nuo scenos pradžios.
 """
-import argparse, json, math, subprocess, sys, tempfile, textwrap
+import argparse, importlib.util, json, math, subprocess, sys, tempfile
+from datetime import date
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-VOICE = "lt-LT-LeonasNeural"
+VOICE, RATE = "lt-LT-LeonasNeural", "+6%"
 INK, GOLD, MUTE, CARD = "#f5efe6", "#e0a84e", "#a99d90", "#332922"
-GREEN, RED, GRID = "#8fc295", "#e58a70", "#4a3e35"
+GREEN, RED, GRID, BLUE = "#8fc295", "#e58a70", "#4a3e35", "#8fb3d9"
+MONTHS = "saus. vas. kov. bal. geg. birž. liep. rugp. rugs. spal. lapkr. gruod.".split()
 _fonts = {}
+DATA = {}
 
 
 def font(size, style="Regular"):
+    size = int(size)
     if (size, style) not in _fonts:
         path, index = subprocess.check_output(
             ["fc-match", "-f", "%{file}|%{index}", f"Inter:style={style}"]).decode().split("|")
@@ -32,6 +39,123 @@ def text(d, x, y, s, size, color=INK, style="Regular", anchor="ls"):
     d.text((x, y), s, font=font(size, style), fill=color, anchor=anchor)
 
 
+def clamp(v):
+    return max(0.0, min(1.0, v))
+
+
+def ease(v):
+    v = clamp(v)
+    return v * v * (3 - 2 * v)
+
+
+def back(v):  # su nedideliu „atšokimu“
+    v = clamp(v) - 1
+    return 1 + v * v * (2.4 * v + 1.4)
+
+
+def lerp(a, b, p):
+    return a + (b - a) * p
+
+
+def num(v, dec=1, sign=False):
+    s = f"{abs(v):,.{dec}f}".replace(",", " ").replace(".", ",")
+    return ("−" if v < 0 and s.strip("0, ") else "+" if sign else "") + s
+
+
+def day(s):
+    return date.fromisoformat(s).toordinal()
+
+
+def series(key, start="2025-12-31", end="2026-12-31"):
+    """Eilutė grafikui; end – paskutinė epizodo duomenų diena."""
+    rows = DATA[key]
+    base = [r for r in rows if r[0] <= start][-1:]
+    return [(day(max(d, start)), v) for d, v in base + [r for r in rows if start < r[0] <= end]]
+
+
+# ---------- piešimo primityvai ----------
+def stroke(im, pts, color, width, box, head=True):
+    """Glotni linija, apkarpyta stačiakampiu box."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    if len(pts) < 2:
+        return
+    mask = Image.new("L", ((x1 - x0) * 2, (y1 - y0) * 2), 0)
+    m = ImageDraw.Draw(mask)
+    xy = [((x - x0) * 2, (y - y0) * 2) for x, y in pts]
+    m.line(xy, fill=255, width=width * 2, joint="curve")
+    if head:
+        (ex, ey), r = xy[-1], width * 2 + 6
+        m.ellipse((ex - r, ey - r, ex + r, ey + r), fill=255)
+    im.paste(color, (x0, y0), mask.reduce(2))
+
+
+def cut(points, x):
+    """Taškai iki x (imtinai, su interpoliuotu galu)."""
+    out = [p for p in points if p[0] <= x]
+    if out and len(out) < len(points):
+        (ax, ay), (bx, by) = out[-1], points[len(out)]
+        out.append((x, lerp(ay, by, (x - ax) / (bx - ax))))
+    return out
+
+
+class Plot:
+    def __init__(self, im, d, box, xd, yd):
+        self.im, self.d, self.box, self.xd, self.yd = im, d, box, xd, yd
+
+    def X(self, v):
+        return self.box[0] + (v - self.xd[0]) / (self.xd[1] - self.xd[0]) * (self.box[2] - self.box[0])
+
+    def Y(self, v):
+        return self.box[3] - (v - self.yd[0]) / (self.yd[1] - self.yd[0]) * (self.box[3] - self.box[1])
+
+    def grid(self, step, dec=0, suffix=""):
+        v = math.ceil(self.yd[0] / step) * step
+        while v <= self.yd[1]:
+            y = self.Y(v)
+            self.d.line((self.box[0], y, self.box[2], y), fill=GRID, width=2)
+            text(self.d, self.box[0] - 16, y + 10, num(v, dec) + suffix, 28, MUTE, anchor="rs")
+            v += step
+
+    def months(self, every=2):
+        for m in range(1, 13, every):
+            x = self.X(date(2026, m, 1).toordinal())
+            if self.box[0] <= x <= self.box[2] - 30:
+                text(self.d, x, self.box[3] + 44, MONTHS[m - 1], 28, MUTE, anchor="ms")
+
+    def line(self, points, color, upto=None, width=8, head=True):
+        pts = cut(points, self.xd[1] if upto is None else upto)
+        xs = [p for p in pts if p[0] >= self.xd[0] - (self.xd[1] - self.xd[0]) * 0.03]
+        stroke(self.im, [(self.X(a), self.Y(b)) for a, b in xs], color, width,
+               (self.box[0], self.box[1] - 20, self.box[2] + 20, self.box[3] + 20), head)
+        return pts[-1] if pts else points[0]
+
+
+def pill(d, x, y, s, size=40, fg="#1a1310", bg=GOLD, anchor="mm", grow=1.0):
+    if grow <= 0:
+        return
+    size = max(8, size * back(grow))
+    f = font(size, "Bold")
+    w = f.getlength(s) + size * 1.1
+    x = min(max(x, w / 2 + 30), W - w / 2 - 30)
+    d.rounded_rectangle((x - w / 2, y - size * .85, x + w / 2, y + size * .85), size * .5, fill=bg)
+    text(d, x, y, s, size, fg, "Bold", "mm")
+
+
+def title(d, s, p=1.0):
+    d.rectangle((80, 168, 80 + 90 * ease(p * 2), 176), fill=GOLD)
+    words, lines = s.split(), [""]
+    for w in words:
+        t = (lines[-1] + " " + w).strip()
+        if font(62, "Bold").getlength(t) > 900 and lines[-1]:
+            lines.append(w)
+        else:
+            lines[-1] = t
+    for k, line in enumerate(lines):
+        off = (1 - ease(p * 2.5 - k * .3)) * 60
+        text(d, 80 - off, 260 + k * 74, line, 62, style="Bold")
+
+
+# ---------- fonas, subtitrai, montažas ----------
 def background():
     g = Image.new("RGB", (1, H))
     for y in range(H):
@@ -43,140 +167,63 @@ def background():
                            glow.filter(ImageFilter.GaussianBlur(170)))
 
 
-BASE = None
+def chunks(words, limit=30):
+    """Subtitrų blokai: iki dviejų trumpų eilučių."""
+    out, cur = [], []
+    for i, w in enumerate(words):
+        if cur and len(" ".join(words[j] for j in cur + [i])) > limit * 2:
+            out.append(cur)
+            cur = []
+        cur.append(i)
+    return out + [cur]
 
 
-def pct(v):
-    if v is None:
-        return "–"
-    return ("+" if v > 0 else "−" if v < 0 else "") + f"{abs(v):.1f} %".replace(".", ",")
+def captions(d, words, now):
+    block = next(b for b in chunks(words) if now <= b[-1])
+    lines = [[]]
+    f = font(50, "Bold")
+    for i in block:
+        if lines[-1] and f.getlength(" ".join(words[j] for j in lines[-1] + [i])) > 940:
+            lines.append([])
+        lines[-1].append(i)
+    for k, line in enumerate(lines):
+        y = 1600 + k * 70
+        x = 540 - f.getlength(" ".join(words[j] for j in line)) / 2
+        for i in line:
+            w = f.getlength(words[i])
+            if i == now:
+                d.rounded_rectangle((x - 10, y - 50, x + w + 10, y + 16), 12, fill=GOLD)
+            d.text((x, y), words[i], font=f, fill="#1a1310" if i == now else INK, anchor="ls")
+            x += w + f.getlength(" ")
 
 
-def color(v):
-    return MUTE if not v else GREEN if v > 0 else RED
+class Ctx:
+    def __init__(self, im, d, lengths, i, local):
+        self.im, self.d, self.lengths, self.i, self.local = im, d, lengths, i, local
+        self.t = sum(lengths[:i]) + local
+
+    def length(self, i):
+        return self.lengths[min(i, len(self.lengths) - 1)]
+
+    def b(self, i):
+        if self.i != i:
+            return 1.0 if self.i > i else 0.0
+        return clamp(self.local / (self.lengths[i] * .75))
 
 
-def heading(d, sc):
-    d.rectangle((80, 150, 150, 158), fill=GOLD)
-    y = 250
-    for line in textwrap.wrap(sc["title"], 24):
-        text(d, 80, y, line, 62, style="Bold")
-        y += 76
-    if sc.get("note"):
-        text(d, 80, 1870, sc["note"], 28, MUTE)
-    return y
-
-
-def sc_title(im, d, sc, p):
-    d.rectangle((80, 330, 150, 338), fill=GOLD)
-    text(d, 80, 420, sc["kicker"], 34, GOLD, "SemiBold")
-    y = 560
-    for line in textwrap.wrap(sc["title"], 17):
-        text(d, 80, y, line, 92, style="Bold")
-        y += 112
-    for k, (label, value, tone) in enumerate(sc["cards"]):
-        top = 1080 + k * 160
-        d.rounded_rectangle((80, top, 1000, top + 138), 24, fill=CARD)
-        text(d, 120, top + 86, label, 40, MUTE)
-        text(d, 960, top + 92, value, 62, color(tone), "Bold", "rs")
-
-
-def sc_bars(im, d, sc, p):
-    heading(d, sc)
-    rows = sc["rows"]
-    top, gap = 520, min(190, 900 // len(rows))
-    biggest = max(abs(v) for _, v in rows) or 1
-    grow = 1 - (1 - p) ** 3
-    d.line((660, top - 60, 660, top + gap * len(rows) - 80), fill=MUTE, width=2)
-    for k, (name, v) in enumerate(rows):
-        y = top + k * gap
-        text(d, 80, y + 14, name, 40, style="SemiBold")
-        length = abs(v) / biggest * 210 * grow
-        if length > 2:
-            box = (660 - length, y - 28, 660, y + 28) if v < 0 else (660, y - 28, 660 + length, y + 28)
-            d.rounded_rectangle(box, min(8, length / 2), fill=color(v))
-        text(d, 1000, y + 16, pct(v), 42, color(v), "Bold", "rs")
-
-
-def sc_table(im, d, sc, p):
-    heading(d, sc)
-    xs = (560, 780, 1000)
-    for x, label in zip(xs, ("Diena", "Mėnuo", "Nuo metų pr.")):
-        text(d, x, 480, label, 30, MUTE, "SemiBold", "rs")
-    rows = sc["rows"]
-    gap = min(150, 900 // len(rows))
-    for k, (name, *values) in enumerate(rows):
-        if p < k / (len(rows) + 2):
-            break
-        y = 590 + k * gap
-        d.line((80, y - 75, 1000, y - 75), fill=GRID, width=2)
-        text(d, 80, y, name, 36, style="SemiBold")
-        for x, v in zip(xs, values):
-            text(d, x, y, pct(v), 40, color(v), "Bold", "rs")
-
-
-def sc_line(im, d, sc, p):
-    heading(d, sc)
-    pts = sc["points"]
-    lo, hi = sc["range"]
-    x0, x1, y0, y1 = 200, 1000, 520, 1300
-    X = lambda i: x0 + i / (len(pts) - 1) * (x1 - x0)
-    Y = lambda v: y1 - (v - lo) / (hi - lo) * (y1 - y0)
-    for k in range(5):
-        v = lo + (hi - lo) * k / 4
-        d.line((x0, Y(v), x1, Y(v)), fill=GRID, width=2)
-        text(d, x0 - 20, Y(v) + 10, f"{v:,.0f}".replace(",", " "), 30, MUTE, anchor="rs")
-    for i in (0, len(pts) // 2, len(pts) - 1):
-        text(d, X(i), y1 + 55, pts[i][0], 30, MUTE, anchor="ms")
-    xy = [(X(i), Y(v)) for i, (_, v) in enumerate(pts)]
-    n = min(1, p) * (len(xy) - 1)
-    i = int(n)
-    vis = xy[: i + 1]
-    if i < len(xy) - 1:
-        (ax, ay), (bx, by), f = xy[i], xy[i + 1], n - i
-        vis.append((ax + (bx - ax) * f, ay + (by - ay) * f))
-    S = 2
-    mask = Image.new("L", (W * S, H * S), 0)
-    m = ImageDraw.Draw(mask)
-    if len(vis) > 1:
-        m.line([(x * S, y * S) for x, y in vis], fill=255, width=8 * S, joint="curve")
-    ex, ey = vis[-1]
-    m.ellipse(((ex - 12) * S, (ey - 12) * S, (ex + 12) * S, (ey + 12) * S), fill=255)
-    im.paste(GOLD, (0, 0), mask.resize((W, H), Image.LANCZOS))
-
-
-def sc_chain(im, d, sc, p):
-    heading(d, sc)
-    items = sc["items"]
-    gap = 1000 // len(items)
-    for k, (head, body) in enumerate(items):
-        if p < k / (len(items) + 1):
-            break
-        y = 450 + k * gap
-        d.rounded_rectangle((80, y, 1000, y + gap - 60), 28, fill=CARD)
-        d.rectangle((80, y + 30, 90, y + gap - 90), fill=GOLD)
-        mid = y + (gap - 60) // 2
-        text(d, 140, mid - 18, head, 36, GOLD, "SemiBold")
-        text(d, 140, mid + 48, body, 42)
-        if sc.get("arrows") and k < len(items) - 1:
-            d.polygon([(510, y + gap - 48), (570, y + gap - 48), (540, y + gap - 14)], fill=GOLD)
-
-
-SCENES = {"title": sc_title, "bars": sc_bars, "table": sc_table, "line": sc_line, "chain": sc_chain}
-
-
-def frame(scene, p, caption="", done=0.0):
-    im = BASE.copy()
+def frame(base, scene, lengths, i, local, words, now, done, label):
+    im = base.copy()
     d = ImageDraw.Draw(im)
-    SCENES[scene["type"]](im, d, scene, p)
-    if caption:
-        lines = textwrap.wrap(caption, 40)
-        lh = 54
-        top = 1700 - len(lines) * lh // 2
-        d.rounded_rectangle((50, top - 30, 1030, top + len(lines) * lh + 14), 22, fill="#15110f")
-        for k, line in enumerate(lines):
-            text(d, 540, top + 24 + k * lh, line, 40, anchor="ms")
-    d.rectangle((0, H - 10, int(W * done), H), fill=GOLD)
+    for k in range(14):  # lėtai kylančios dulkelės – fonas niekada nesustoja
+        x = (k * 397 + done * 900 * (1 + k % 3)) % W
+        y = H - (k * 251 + done * 5200 * (1 + k % 4) / 2) % H
+        d.ellipse((x, y, x + 5, y + 5), fill="#6b5440")
+    scene["draw"](Ctx(im, d, lengths, i, local))
+    text(d, 80, 110, label, 28, MUTE, "SemiBold")
+    d.rectangle((0, 0, int(W * done), 10), fill=GOLD)
+    captions(d, words, now)
+    if scene.get("note"):
+        text(d, 80, 1830, scene["note"], 26, MUTE)
     return im
 
 
@@ -189,85 +236,114 @@ def seconds(path):
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]))
 
 
+def speak(spoken, path):
+    """Įgarsina sakinį; grąžina žodžių pradžios laikus sekundėmis."""
+    import edge_tts
+    marks = []
+    with open(path, "wb") as f:
+        for part in edge_tts.Communicate(spoken, VOICE, rate=RATE, boundary="WordBoundary").stream_sync():
+            if part["type"] == "audio":
+                f.write(part["data"])
+            elif part["type"] == "WordBoundary":
+                marks.append(part["offset"] / 1e7)
+    return marks
+
+
 def main():
-    global BASE
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--out", default="video.mp4")
     ap.add_argument("--silent", action="store_true")
     ap.add_argument("--sheet")
     args = ap.parse_args()
-    BASE = background()
-    episode = json.loads(Path(args.episode).read_text(encoding="utf-8"))
-    scenes = episode["scenes"]
-
-    if args.sheet:
-        sheet = Image.new("RGB", (270 * len(scenes), 480))
-        for k, sc in enumerate(scenes):
-            say = sc["say"][0]
-            sheet.paste(frame(sc, 1, say if isinstance(say, str) else say[0]).resize((270, 480)), (270 * k, 0))
-        sheet.save(args.sheet)
-        return
+    spec = importlib.util.spec_from_file_location("episode", args.episode)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["render"] = sys.modules[__name__]  # epizodas importuoja šį variklį
+    spec.loader.exec_module(module)
+    episode = module.EPISODE
+    DATA.update(json.loads((Path(__file__).parent / "data" / "history.json").read_text()))
+    base, scenes, label = background(), episode["scenes"], f"RINKŲ APŽVALGA · {episode['date']}"
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        parts = []  # (scena, subtitras, kadrų skaičius, garsas)
+        parts = []  # kiekvienam sakiniui: scena, sakinio nr., žodžiai, jų laikai, kadrų sk., garsas
         for sc in scenes:
-            for sentence in sc["say"]:
-                # sakinys arba [subtitras, kaip ištarti]
+            for i, sentence in enumerate(sc["say"]):
                 shown, spoken = (sentence, sentence) if isinstance(sentence, str) else sentence
-                i = len(parts)
-                if args.silent:
-                    audio, dur = None, max(2.4, len(shown) / 15.5 + 0.4)
+                words, audio = shown.split(), None
+                if args.silent or args.sheet:
+                    dur, marks = max(2.2, len(shown) / 15 + .3), []
                 else:
-                    audio = tmp / f"s{i}.mp3"
-                    run("edge-tts", "--voice", VOICE, "--text", spoken, "--write-media", str(audio))
-                    dur = seconds(audio) + 0.15
-                parts.append((sc, shown, math.ceil(dur * FPS), audio))
-        total = sum(n for _, _, n, _ in parts)
+                    audio = tmp / f"s{len(parts)}.mp3"
+                    marks = speak(spoken, audio)
+                    dur = seconds(audio) + .05
+                parts.append((sc, i, words, marks, math.ceil(dur * FPS), audio))
+        lengths = {id(sc): [p[4] / FPS for p in parts if p[0] is sc] for sc in scenes}
+        total = sum(p[4] for p in parts)
         print(f"Trukmė: {total / FPS:.1f} s")
         if total / FPS > 180:
             sys.exit("Video ilgesnis nei 3 min., trumpinkite tekstą.")
 
+        def render(part, n, done):
+            sc, i, words, marks, count, _ = part
+            local = n / FPS
+            if marks:  # ištartų žodžių dalis -> subtitro žodis
+                said = sum(m <= local for m in marks)
+                now = min(len(words) - 1, max(0, math.ceil(said * len(words) / len(marks)) - 1))
+            else:
+                chars, now = n / count * len(" ".join(words)), 0
+                while now < len(words) - 1 and len(" ".join(words[:now + 1])) < chars:
+                    now += 1
+            return frame(base, sc, lengths[id(sc)], i, local, words, now, done / total, label)
+
+        if args.sheet:
+            tiles = [render(p, int(p[4] * .85), sum(q[4] for q in parts[:k])).resize((270, 480))
+                     for k, p in enumerate(parts)]
+            cols = 7
+            sheet = Image.new("RGB", (270 * cols, 480 * math.ceil(len(tiles) / cols)))
+            for k, t in enumerate(tiles):
+                sheet.paste(t, (270 * (k % cols), 480 * (k // cols)))
+            sheet.save(args.sheet)
+            return
+
         silent_mp4 = tmp / "v.mp4"
         enc = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-             "-pix_fmt", "yuv420p", str(silent_mp4)], stdin=subprocess.PIPE)
-        first = frame(parts[0][0], 1, parts[0][1])
-        done, scene, t, previous = 0, None, 0, None
-        for sc, caption, n, _ in parts:
-            if sc is not scene:
-                scene, t, before = sc, 0, previous
-            for _ in range(n):
-                # pirma scena rodoma iškart pilna, kad sutaptų su paskutiniu kadru
-                p = 1 if sc is scenes[0] else min(1, t / (2 * FPS))
-                im = frame(sc, p, caption, done / total)
-                if before is not None and t < 8:
-                    im = Image.blend(before, im, (t + 1) / 9)
+             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(silent_mp4)], stdin=subprocess.PIPE)
+        first = render(parts[0], 0, 0)
+        done, previous, before, since, scene = 0, None, None, 0, None
+        for part in parts:
+            if part[0] is not scene:
+                scene, before, since = part[0], previous, 0
+            for n in range(part[4]):
+                im = render(part, n, done)
+                if before is not None and since < 9:  # perėjimas: naujas vaizdas atslenka iš dešinės
+                    x = int(W * (1 - ease((since + 1) / 9)))
+                    mix = before.copy()
+                    mix.paste(im, (x, 0))
+                    im = mix
                 if total - done <= 12:  # ratas: pabaiga susilieja su pradžia
                     im = Image.blend(im, first, (13 - (total - done)) / 12)
                 enc.stdin.write(im.tobytes())
-                previous = im
-                done += 1
-                t += 1
+                previous, done, since = im, done + 1, since + 1
         enc.stdin.close()
         if enc.wait():
             sys.exit("ffmpeg nepavyko")
 
         if args.silent:
-            silent_mp4.replace(args.out) if silent_mp4.stat().st_dev == Path(args.out).resolve().parent.stat().st_dev \
-                else run("cp", str(silent_mp4), args.out)
+            run("cp", str(silent_mp4), args.out)
             return
         padded = []
-        for i, (_, _, n, audio) in enumerate(parts):
-            wav = tmp / f"p{i}.wav"
-            run("ffmpeg", "-y", "-loglevel", "error", "-i", str(audio), "-af", "apad", "-t", f"{n / FPS:.4f}",
-                "-ar", "48000", "-ac", "1", str(wav))
+        for k, part in enumerate(parts):
+            wav = tmp / f"p{k}.wav"
+            run("ffmpeg", "-y", "-loglevel", "error", "-i", str(part[5]), "-af", "apad", "-t",
+                f"{part[4] / FPS:.4f}", "-ar", "48000", "-ac", "1", str(wav))
             padded.append(f"file '{wav}'")
         (tmp / "list.txt").write_text("\n".join(padded))
         run("ffmpeg", "-y", "-loglevel", "error", "-i", str(silent_mp4), "-f", "concat", "-safe", "0", "-i",
-            str(tmp / "list.txt"), "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", args.out)
+            str(tmp / "list.txt"), "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+            "-shortest", args.out)
 
 
 if __name__ == "__main__":

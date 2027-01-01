@@ -22,13 +22,13 @@ Kasdien per iki 3 minutes suprasti, kas vyko rinkose vakar ir pastaruoju metu, i
 
 ## Kaip veikia
 1. `daily.yml` renka kainas ir naujienas (jau veikė anksčiau).
-2. Claude parašo dienos epizodą `video/episodes/DATA.json`.
+2. Claude parašo dienos epizodą `video/episodes/DATA.py`.
 3. `video.yml` sugeneruoja MP4 su balsu (edge-tts, balsas lt-LT-LeonasNeural).
 
 edge-tts yra neoficiali prieiga prie Microsoft Edge skaitymo balsų: nemokama, bet gali nustoti veikti.
 
 ## Kiti žingsniai
 - Suplanuota Claude užduotis, kuri kasdien parašytų epizodą.
-- Video nuoroda dashboard'e.
+- Garso efektai ir tikri vaizdai (nemokami šaltiniai) – tik jei neblaško.
 - Duomenys šeštadienio epizodui (`daily.yml` šiuo metu veikia pirmadienį–penktadienį).
 - Archyvas YouTube.
